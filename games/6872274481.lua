@@ -9027,8 +9027,8 @@ run(function()
 	SwingRange = Killaura:CreateSlider({
 		Name = 'swing range',
 		Min = 1,
-		Max = 24,
-		Default = 24,
+		Max = 500,
+		Default = 500,
 		Suffix = function(val)
 			return val == 1 and 'stud' or 'studs'
 		end
