@@ -7253,12 +7253,22 @@ run(function()
 		end
 	end
 
+	-- seconds between hits for the hits-per-10s slider, or nil when normal hitreg applies (slider at 36)
+	-- returned unquantized so the schedule does not drift: quantizing up made 36 land at about 35.8 per 10s
+	local function customHitsPeriod()
+		if not (CustomHitReg and CustomHits and CustomHitReg.Enabled) then return nil end
+		local n = CustomHits.Value
+		if type(n) ~= 'number' or n >= 36 then return nil end
+		local interval = 10 / math.max(n, 1)
+		return n >= 33 and interval / 2 or interval
+	end
+
 	local function getAttackDelay(meta, sword)
 		local speed = liveSpeed(sword, meta.sword and meta.sword.attackSpeed or 0.3)
 		local fury = furyMultiplier()
-		if CustomHitReg and CustomHits and CustomHitReg.Enabled and fury >= 1 and CustomHits.Value < 36 then
-			local interval = 10 / math.max(CustomHits.Value, 1)
-			return quantize240(CustomHits.Value >= 33 and interval / 2 or interval)
+		local customPeriod = customHitsPeriod()
+		if customPeriod and fury >= 1 then
+			return customPeriod
 		end
 		if fury < 1 and math.abs(speed - 0.3) < 0.0001 then
 			return 13.5 / 60
@@ -7548,13 +7558,20 @@ run(function()
 		end)
 	end
 
+	-- last horizontal facing that was well defined; used when the character looks straight up or down
+	local angleLastFacing = nil
+
 	local function withinAngle(v)
 		if not AngleSlider or AngleSlider.Value >= 360 then return true end
 		if not v or not v.RootPart then return false end
 		local root = entitylib.character and entitylib.character.RootPart
 		if not root then return true end
 		local flatLV = root.CFrame.LookVector * Vector3.new(1, 0, 1)
-		local facing = flatLV.Magnitude > 0.001 and flatLV.Unit or root.CFrame.RightVector
+		if flatLV.Magnitude > 0.001 then
+			angleLastFacing = flatLV.Unit
+		end
+		local facing = angleLastFacing
+		if not facing then return true end
 		local flat = (v.RootPart.Position - root.Position) * Vector3.new(1, 0, 1)
 		if flat.Magnitude <= 1 then return true end
 		return math.acos(math.clamp(facing:Dot(flat.Unit), -1, 1)) <= math.rad(AngleSlider.Value) / 2
@@ -7625,6 +7642,9 @@ run(function()
 		return cached
 	end
 
+	-- the cap is applied after the angle filter, so out-of-cone entities cannot use up the slots
+	local TARGET_CAP = 5
+
 	local function queryTargets(range)
 		return entitylib.AllPosition({
 			Range = range,
@@ -7632,17 +7652,22 @@ run(function()
 			Part = 'RootPart',
 			Players = Targets.Players.Enabled,
 			NPCs = Targets.NPCs.Enabled,
-			Limit = 5,
 			Sort = targetSort()
 		})
+	end
+
+	local function capTargets(list)
+		local inside = preferAngle(list)
+		if #inside <= TARGET_CAP then return inside end
+		return table.move(inside, 1, TARGET_CAP, 1, {})
 	end
 
 	local function gatherTargets()
 		if gatherCache and (tick() - gatherAt) < 0.05 then
 			return gatherCache[1], gatherCache[2]
 		end
-		local attackPlrs = queryTargets(AttackRange.Value)
-		local swingPlrs = AttackRange.Value == SwingRange.Value and attackPlrs or queryTargets(SwingRange.Value)
+		local attackPlrs = capTargets(queryTargets(AttackRange.Value))
+		local swingPlrs = AttackRange.Value == SwingRange.Value and attackPlrs or capTargets(queryTargets(SwingRange.Value))
 		gatherCache = {swingPlrs, attackPlrs}
 		gatherAt = tick()
 		return swingPlrs, attackPlrs
@@ -8645,7 +8670,7 @@ run(function()
 			hs.on = false
 			return nil
 		end
-		if CustomHitReg and CustomHitReg.Enabled and CustomHits and CustomHits.Value < 36 then
+		if customHitsPeriod() then
 			hs.on = false
 			return nil
 		end
