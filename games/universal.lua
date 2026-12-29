@@ -566,21 +566,34 @@ run(function()
 		Name = 'AutoClicker',
 		Function = function(callback)
 			if callback then
+				-- clicks are scheduled on a grid and checked every frame, because task.wait resumes on frame
+				-- boundaries and undershoots high CPS; a late frame does not drop a click from the grid
+				local nextAt = os.clock()
 				repeat
-					if Mode.Value == 'Tool' or usingGamepad() then
-						local tool = getTool()
-						if tool and triggerHeld() then
-							tool:Activate()
-						end
-					else
-						if mouse1click and (isrbxactive or iswindowactive)() then
-							if not vape.gui.ScaledGui.ClickGui.Visible then
-								(Mode.Value == 'Click' and mouse1click or mouse2click)()
+					local now = os.clock()
+					if now >= nextAt then
+						local fired = false
+						if Mode.Value == 'Tool' or usingGamepad() then
+							local tool = getTool()
+							if tool and triggerHeld() then
+								tool:Activate()
+								fired = true
+							end
+						else
+							if mouse1click and (isrbxactive or iswindowactive)() then
+								if not vape.gui.ScaledGui.ClickGui.Visible then
+									(Mode.Value == 'Click' and mouse1click or mouse2click)()
+									fired = true
+								end
 							end
 						end
+						if fired then
+							local interval = 1 / CPS.GetRandomValue()
+							nextAt += interval
+							if now - nextAt > interval then nextAt = now end
+						end
 					end
-	
-					task.wait(1 / CPS.GetRandomValue())
+					runService.Heartbeat:Wait()
 				until not AutoClicker.Enabled
 			end
 		end,
