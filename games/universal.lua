@@ -548,14 +548,28 @@ run(function()
 	local Mode
 	local CPS
 	
+	-- mouse button 1 or a connected gamepad's R2 trigger
+	local function triggerHeld()
+		if inputService:IsMouseButtonPressed(0) then return true end
+		for _, pad in inputService:GetConnectedGamepads() do
+			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
+		end
+		return false
+	end
+
+	-- the last input was a controller, so mouse-only click modes cannot reach the game
+	local function usingGamepad()
+		return inputService:GetLastInputType().Name:sub(1, 7) == 'Gamepad'
+	end
+	
 	AutoClicker = vape.Categories.Combat:CreateModule({
 		Name = 'AutoClicker',
 		Function = function(callback)
 			if callback then
 				repeat
-					if Mode.Value == 'Tool' then
+					if Mode.Value == 'Tool' or usingGamepad() then
 						local tool = getTool()
-						if tool and inputService:IsMouseButtonPressed(0) then
+						if tool and triggerHeld() then
 							tool:Activate()
 						end
 					else
@@ -570,7 +584,7 @@ run(function()
 				until not AutoClicker.Enabled
 			end
 		end,
-		Tooltip = 'Automatically clicks for you'
+		Tooltip = 'Automatically clicks for you\nControllers: hold R2 to use your tool'
 	})
 	Mode = AutoClicker:CreateDropdown({
 		Name = 'Mode',
