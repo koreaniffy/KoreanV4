@@ -7258,9 +7258,9 @@ run(function()
 	local function customHitsPeriod()
 		if not (CustomHitReg and CustomHits and CustomHitReg.Enabled) then return nil end
 		local n = CustomHits.Value
-		if type(n) ~= 'number' or n >= 36 then return nil end
-		local interval = 10 / math.max(n, 1)
-		return n >= 33 and interval / 2 or interval
+		if type(n) ~= 'number' then return nil end
+		local interval = 10 / math.max(math.min(n, 36), 1)
+		return n >= 33 and n < 36 and interval / 2 or interval
 	end
 
 	local function getAttackDelay(meta, sword)
@@ -8778,7 +8778,14 @@ run(function()
 		if kaFuryActive then
 			kaLastSrv = srvNow
 		elseif kaLastSrv > 0 then
-			kaLastSrv = math.max(kaLastSrv + kaPeriod, srvNow)
+			local nextAt = kaLastSrv + kaPeriod
+			if customHitsPeriod() then
+				-- custom pacing keeps the ideal grid: a late send does not push the grid back, so the count per 10s holds at N
+				if srvNow - nextAt > kaPeriod then nextAt = srvNow end
+				kaLastSrv = nextAt
+			else
+				kaLastSrv = math.max(nextAt, srvNow)
+			end
 		else
 			kaLastSrv = srvNow
 		end
@@ -9070,7 +9077,7 @@ run(function()
 	})
 	CustomHitReg = Killaura:CreateToggle({
 		Name = 'custom hitreg',
-		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off or 36 = normal hitreg',
+		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s',
 		Function = function(callback)
 			if CustomHits then
 				CustomHits.Object.Visible = callback
