@@ -1478,7 +1478,7 @@ local function downloadFile(path, func)
 	if not isfile(path) then
 		createDownloader(path)
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/wrealaero/aerov4/'..readfile('aerov4/profiles/commit.txt')..'/'..select(1, path:gsub('aerov4/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..readfile('aerov4/profiles/commit.txt')..'/'..select(1, path:gsub('aerov4/', '')), true)
 		end)
 		if not suc or type(res) ~= 'string' or res == '404: Not Found' then
 			error(tostring(res))
@@ -10489,7 +10489,7 @@ local function reloadVape()
 			loadstring(readfile('aerov4/main.lua'), 'loader')()
 		else
 			local commit = isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt') or 'main'
-			loadstring(game:HttpGet('https://raw.githubusercontent.com/wrealaero/aerov4/'..commit..'/main.lua', true))()
+			loadstring(game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..commit..'/main.lua', true))()
 		end
 	end)
 	if not ok then

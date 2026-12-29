@@ -28442,7 +28442,7 @@ run(function()
 				if #saved == 40 then commit = saved end
 			end)
 			local ok, body = pcall(function()
-				return game:HttpGet('https://raw.githubusercontent.com/wrealaero/aerov4/' .. commit .. '/libraries/kitskins.lua', true)
+				return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/' .. commit .. '/libraries/kitskins.lua', true)
 			end)
 			if ok and type(body) == 'string' and body ~= '404: Not Found' then
 				pcall(writefile, path, '--This watermark is used to delete the file if its cached, remove it to make the file persist after vape updates.\n' .. body)

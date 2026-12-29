@@ -62,7 +62,7 @@ local function loadpack()
 	if packed then return packed end
 	if not isfile(pack) then
 		local ok, body = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/wrealaero/aerov4/' .. commitHash() .. '/libraries/kitskinsmesh.lua', true)
+			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/' .. commitHash() .. '/libraries/kitskinsmesh.lua', true)
 		end)
 		if ok and type(body) == 'string' and body:sub(1, 3) ~= '404' and #body > 1000 then
 			pcall(writefile, pack, watermark .. body)
