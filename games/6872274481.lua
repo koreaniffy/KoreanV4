@@ -7505,7 +7505,7 @@ run(function()
 				return false
 			end
 		end
-		if LegitAura and LegitAura.Enabled then
+		if LegitAura and LegitAura.Enabled and not customHitsPeriod() then
 			local now = tick()
 			local lastSwing = bedwars.SwordController and bedwars.SwordController.lastSwing
 			local recentManual = type(lastSwing) == 'number' and now - lastSwing <= 0.25
@@ -7698,7 +7698,7 @@ run(function()
 	end
 
 	local function hasNewSwing()
-		if not LegitAura or not LegitAura.Enabled then return true end
+		if not LegitAura or not LegitAura.Enabled or customHitsPeriod() then return true end
 		local controller = bedwars.SwordController
 		local swing = controller and controller.lastSwing or 0
 		local serial = store.kaAutoSwingSerial or 0
@@ -9077,7 +9077,7 @@ run(function()
 	})
 	CustomHitReg = Killaura:CreateToggle({
 		Name = 'custom hitreg',
-		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s',
+		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s, ignores swing only',
 		Function = function(callback)
 			if CustomHits then
 				CustomHits.Object.Visible = callback
