@@ -30789,6 +30789,37 @@ run(function()
 end)
 
 run(function()
+	local AutoRagnar
+	-- UNKNOWN: fill with the PlayingAsKits value a Ragnar match reports. Until set, the module does nothing.
+	local RAGNAR_KIT_ID = nil
+
+	local function localKitIsRagnar()
+		if not RAGNAR_KIT_ID then return false end
+		for _, kit in getLocalKits() do
+			if kit == RAGNAR_KIT_ID then return true end
+		end
+		return false
+	end
+
+	AutoRagnar = vape.Categories.Kits:CreateModule({
+		Name = 'AutoRagnar',
+		Function = function(callback)
+			if callback then
+				if not RAGNAR_KIT_ID then
+					notif('AutoRagnar', 'ragnar kit id is not set, nothing will fire', 8, 'alert')
+					AutoRagnar:Toggle()
+					return
+				end
+				if not localKitIsRagnar() then
+					notif('AutoRagnar', 'you are not playing ragnar, nothing will fire', 6, 'alert')
+				end
+			end
+		end,
+		Tooltip = 'ragnar automation, gated until the kit id and ability hook are filled in'
+	})
+end)
+
+run(function()
 	local SpectateAnyone
 	local controller
 	local original
