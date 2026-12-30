@@ -9087,7 +9087,8 @@ run(function()
 	})
 	CustomHitReg = Killaura:CreateToggle({
 		Name = 'custom hitreg',
-		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s, ignores swing only',
+		Default = true,
+		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s, hold attack to hit, ignores swing only',
 		Function = function(callback)
 			if CustomHits then
 				CustomHits.Object.Visible = callback
