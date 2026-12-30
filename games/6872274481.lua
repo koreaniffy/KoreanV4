@@ -7259,7 +7259,7 @@ run(function()
 		if not (CustomHitReg and CustomHits and CustomHitReg.Enabled) then return nil end
 		local n = CustomHits.Value
 		if type(n) ~= 'number' then return nil end
-		local interval = 10 / math.max(math.min(n, 36), 1)
+		local interval = 10 / math.max(n, 1)
 		return n >= 33 and n < 36 and interval / 2 or interval
 	end
 
@@ -7366,9 +7366,9 @@ run(function()
 
 	local function takeToken()
 		local now = os.clock()
-		kaTokens = math.min(kaTokens + (now - kaTokenAt) * 5, 1)
+		kaTokens = math.min(kaTokens + (now - kaTokenAt) * 6, 1)
 		kaTokenAt = now
-		if kaTokens < 1 or budgetUsed(now) >= 285 then
+		if kaTokens < 1 or budgetUsed(now) >= 300 then
 			kaThrottled += 1
 			return false
 		end
@@ -9098,7 +9098,7 @@ run(function()
 	CustomHits = Killaura:CreateSlider({
 		Name = 'hits per 10s',
 		Min = 1,
-		Max = 36,
+		Max = 50,
 		Default = 36,
 		Darker = true,
 		Visible = false
