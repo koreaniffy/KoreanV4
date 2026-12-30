@@ -4717,6 +4717,8 @@ run(function()
             return nil
         end
 
+        local autoClickerErrorShown = false
+
         local function AutoClickskid()
             if Thread then task.cancel(Thread) end
             Thread = task_spawn(function()
@@ -4735,7 +4737,12 @@ run(function()
                             end
                         elseif SwingSwordToggle.Enabled and toolType == 'sword' then
                             local previousSwing = bedwars.SwordController.lastSwing
-                            bedwars.SwordController:swingSwordAtMouse(0.39)
+                            -- a failed swing used to end the click thread silently; report it once instead
+                            local swingOk, swingErr = pcall(bedwars.SwordController.swingSwordAtMouse, bedwars.SwordController, 0.39)
+                            if not swingOk and not autoClickerErrorShown then
+                                autoClickerErrorShown = true
+                                notif('AutoClicker', 'swing failed: '..tostring(swingErr), 12)
+                            end
                             local currentSwing = bedwars.SwordController.lastSwing
                             if store.kaSwingOnly and type(currentSwing) == 'number' and currentSwing ~= previousSwing then
                                 store.kaAutoSwingSerial = (store.kaAutoSwingSerial or 0) + 1
