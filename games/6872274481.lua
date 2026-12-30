@@ -30868,6 +30868,156 @@ run(function()
 end)
 
 run(function()
+	local CrossHair
+	local Style
+	local ImageId
+	local Size
+	local Gap
+	local Color
+	local crossGui
+
+	local styles = {'PC', 'Shiftlock', 'Mobile', 'Turret', 'Image'}
+
+	local function clearCross()
+		if crossGui then
+			crossGui:Destroy()
+			crossGui = nil
+		end
+	end
+
+	local function bar(parent, x, y, w, h, col)
+		local frame = Instance.new('Frame')
+		frame.AnchorPoint = Vector2.new(0.5, 0.5)
+		frame.Position = UDim2.new(0.5, x, 0.5, y)
+		frame.Size = UDim2.fromOffset(w, h)
+		frame.BackgroundColor3 = col
+		frame.BorderSizePixel = 0
+		frame.Parent = parent
+		return frame
+	end
+
+	local function buildCross()
+		clearCross()
+		if not (CrossHair and CrossHair.Enabled and Style and Size and Gap and Color and ImageId) then return end
+		local col = Color3.fromHSV(Color.Hue, Color.Sat, Color.Value)
+		local size = Size.Value
+		local gap = Gap.Value
+		local style = Style.Value
+
+		crossGui = Instance.new('Frame')
+		crossGui.Name = 'CrossHairOverlay'
+		crossGui.BackgroundTransparency = 1
+		crossGui.Size = UDim2.fromScale(1, 1)
+		crossGui.Parent = vape.gui
+
+		if style == 'PC' or style == 'Turret' then
+			local thick = style == 'Turret' and 3 or 2
+			local g = style == 'Turret' and 0 or gap
+			local arm = size / 2 + g
+			bar(crossGui, 0, -arm, thick, size / 2, col)
+			bar(crossGui, 0, arm, thick, size / 2, col)
+			bar(crossGui, -arm, 0, size / 2, thick, col)
+			bar(crossGui, arm, 0, size / 2, thick, col)
+		elseif style == 'Shiftlock' then
+			local ring = Instance.new('Frame')
+			ring.AnchorPoint = Vector2.new(0.5, 0.5)
+			ring.Position = UDim2.fromScale(0.5, 0.5)
+			ring.Size = UDim2.fromOffset(size, size)
+			ring.BackgroundTransparency = 1
+			ring.Parent = crossGui
+			local corner = Instance.new('UICorner')
+			corner.CornerRadius = UDim.new(1, 0)
+			corner.Parent = ring
+			local stroke = Instance.new('UIStroke')
+			stroke.Color = col
+			stroke.Thickness = 2
+			stroke.Parent = ring
+			bar(crossGui, 0, 0, 4, 4, col)
+		elseif style == 'Mobile' then
+			bar(crossGui, 0, 0, 6, 6, col)
+		elseif style == 'Image' then
+			local id = tostring(ImageId.Value or ''):match('%d+')
+			if not id then
+				notif('CrossHair', 'enter an image id in the Image ID box', 6, 'alert')
+				return
+			end
+			local img = Instance.new('ImageLabel')
+			img.AnchorPoint = Vector2.new(0.5, 0.5)
+			img.Position = UDim2.fromScale(0.5, 0.5)
+			img.Size = UDim2.fromOffset(size, size)
+			img.BackgroundTransparency = 1
+			img.Image = 'rbxassetid://'..id
+			img.ImageColor3 = col
+			img.Parent = crossGui
+		end
+	end
+
+	CrossHair = vape.Categories.Legit:CreateModule({
+		Name = 'CrossHair',
+		Function = function(callback)
+			if callback then
+				buildCross()
+			else
+				clearCross()
+			end
+		end,
+		Tooltip = 'draws a custom crosshair in the middle of your screen'
+	})
+
+	Style = CrossHair:CreateDropdown({
+		Name = 'Style',
+		List = styles,
+		Default = 'PC',
+		Function = function(val)
+			if ImageId and ImageId.Object then
+				ImageId.Object.Visible = val == 'Image'
+			end
+			buildCross()
+		end
+	})
+
+	ImageId = CrossHair:CreateTextBox({
+		Name = 'Image ID',
+		Default = '',
+		Placeholder = 'rbxassetid number',
+		Darker = true,
+		Visible = false,
+		Function = function()
+			buildCross()
+		end
+	})
+
+	Size = CrossHair:CreateSlider({
+		Name = 'Size',
+		Min = 4,
+		Max = 80,
+		Default = 16,
+		Suffix = 'px',
+		Function = function()
+			buildCross()
+		end
+	})
+
+	Gap = CrossHair:CreateSlider({
+		Name = 'Gap',
+		Min = 0,
+		Max = 30,
+		Default = 6,
+		Suffix = 'px',
+		Function = function()
+			buildCross()
+		end
+	})
+
+	Color = CrossHair:CreateColorSlider({
+		Name = 'Color',
+		Function = function()
+			buildCross()
+		end
+	})
+end)
+
+run(function()
 	local SpectateAnyone
 	local controller
 	local original
