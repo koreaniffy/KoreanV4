@@ -30805,6 +30805,69 @@ run(function()
 end)
 
 run(function()
+	local CrosshairPlace
+	local CPS
+	local ActiveThread
+
+	local function placeHeld()
+		if inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return true end
+		for _, pad in inputService:GetConnectedGamepads() do
+			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
+		end
+		return false
+	end
+
+	local function placeAtCrosshair()
+		local blockPlacer = bedwars.BlockPlacementController and bedwars.BlockPlacementController.blockPlacer
+		if not blockPlacer then return end
+		local ok, mouseinfo = pcall(function()
+			return blockPlacer.clientManager:getBlockSelector():getMouseInfo(0)
+		end)
+		if not ok or not mouseinfo or not mouseinfo.placementPosition then return end
+		if mouseinfo.placementPosition ~= mouseinfo.placementPosition then return end
+		task.spawn(blockPlacer.placeBlock, blockPlacer, mouseinfo.placementPosition)
+	end
+
+	local function stopPlacing()
+		if ActiveThread then
+			task.cancel(ActiveThread)
+			ActiveThread = nil
+		end
+	end
+
+	CrosshairPlace = vape.Categories.Utility:CreateModule({
+		Name = 'CrosshairPlace',
+		Function = function(callback)
+			if callback then
+				ActiveThread = task.spawn(function()
+					while CrosshairPlace.Enabled do
+						if placeHeld()
+							and store.hand and store.hand.toolType == 'block'
+							and not bedwars.AppController:isLayerOpen(bedwars.UILayers.MAIN) then
+							placeAtCrosshair()
+						end
+						local rate = CPS and CPS.GetRandomValue and CPS.GetRandomValue() or 12
+						task.wait(1 / rate)
+					end
+				end)
+				CrosshairPlace:Clean(stopPlacing)
+			else
+				stopPlacing()
+			end
+		end,
+		Tooltip = 'places the block in your hand where your crosshair is while you hold attack'
+	})
+
+	CPS = CrosshairPlace:CreateTwoSlider({
+		Name = 'CPS',
+		Min = 1,
+		Max = 20,
+		DefaultMin = 12,
+		DefaultMax = 12
+	})
+end)
+
+run(function()
 	local SpectateAnyone
 	local controller
 	local original
