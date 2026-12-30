@@ -4185,22 +4185,11 @@ run(function()
 	local FLICK_ANGLE = math.rad(0.6)
 	local FLICK_PAUSE = 0.12
 	local DEADZONE = math.rad(0.4)
-	local shakeYaw, shakePitch = 0, 0
-	local shakeGoalYaw, shakeGoalPitch = 0, 0
-	local shakeRetargetAt = 0
-	local function applyShake(dt)
+	-- independent random offset every frame, matching the jitter measured in the reference recording (no smoothing)
+	local function applyShake()
 		if not (ShakeToggle and ShakeToggle.Enabled and ShakeAmount) then return end
 		local amp = math.rad(ShakeAmount.Value / 10)
-		local now = tick()
-		if now >= shakeRetargetAt then
-			shakeGoalYaw = (math.random() * 2 - 1) * amp
-			shakeGoalPitch = (math.random() * 2 - 1) * amp
-			shakeRetargetAt = now + 0.06 + math.random() * 0.1
-		end
-		local k = 1 - (1 - 0.35) ^ (dt * 60)
-		shakeYaw += (shakeGoalYaw - shakeYaw) * k
-		shakePitch += (shakeGoalPitch - shakePitch) * k
-		gameCamera.CFrame = gameCamera.CFrame * CFrame.Angles(shakePitch, shakeYaw, 0)
+		gameCamera.CFrame = gameCamera.CFrame * CFrame.Angles((math.random() * 2 - 1) * amp, (math.random() * 2 - 1) * amp, 0)
 	end
 
 	local function getAimStrength(speedVal, smoothVal)
@@ -4587,9 +4576,9 @@ run(function()
 		Name = 'Shake Amount',
 		Min = 1,
 		Max = 30,
-		Default = 5,
+		Default = 8,
 		Visible = false,
-		Tooltip = 'wobble size in tenths of a degree, 5 is 0.5 degrees'
+		Tooltip = 'per-frame jitter size in tenths of a degree, 8 is 0.8 degrees'
 	})
 
 	task.defer(function()
