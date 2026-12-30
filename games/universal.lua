@@ -378,6 +378,11 @@ run(function()
 	local CircleObject
 	local RightClick
 	local ShowTarget
+	local ShakeToggle
+	local ShakeAmount
+	local shakeOffset = Vector2.zero
+	local shakeGoal = Vector2.zero
+	local shakeRetargetAt = 0
 	local moveConst = Vector2.new(1, 0.77) * math.rad(0.5)
 	
 	local function wrapAngle(num)
@@ -426,7 +431,22 @@ run(function()
 								local angle = Vector2.new(diffYaw, diffPitch) // (moveConst * UserSettings():GetService('UserGameSettings').MouseSensitivity)
 	
 								angle *= math.min(Speed.Value * dt, 1)
-								mousemoverel(angle.X, angle.Y)
+
+								local shakeStep = Vector2.zero
+								if ShakeToggle and ShakeToggle.Enabled and ShakeAmount then
+									local amp = ShakeAmount.Value
+									local now = tick()
+									if now >= shakeRetargetAt then
+										shakeGoal = Vector2.new(math.random() * 2 - 1, math.random() * 2 - 1) * amp
+										shakeRetargetAt = now + 0.06 + math.random() * 0.1
+									end
+									local k = 1 - (1 - 0.35) ^ (dt * 60)
+									local prevOffset = shakeOffset
+									shakeOffset = shakeOffset:Lerp(shakeGoal, k)
+									shakeStep = shakeOffset - prevOffset
+								end
+
+								mousemoverel(angle.X + shakeStep.X, angle.Y + shakeStep.Y)
 							end
 						end
 					end
@@ -471,6 +491,22 @@ run(function()
 		Min = 0,
 		Max = 30,
 		Default = 15
+	})
+	ShakeToggle = AimAssist:CreateToggle({
+		Name = 'Shake',
+		Default = false,
+		Tooltip = 'adds a small random mouse wobble while aim assist is pulling',
+		Function = function(callback)
+			if ShakeAmount then ShakeAmount.Object.Visible = callback end
+		end
+	})
+	ShakeAmount = AimAssist:CreateSlider({
+		Name = 'Shake Amount',
+		Min = 1,
+		Max = 20,
+		Default = 3,
+		Visible = false,
+		Tooltip = 'wobble size in mouse pixels'
 	})
 	AimAssist:CreateToggle({
 		Name = 'Range Circle',
