@@ -7253,10 +7253,10 @@ run(function()
 		end
 	end
 
-	-- seconds between hits for the hits-per-10s slider, or nil when normal hitreg applies (slider at 36)
-	-- returned unquantized so the schedule does not drift: quantizing up made 36 land at about 35.8 per 10s
+	-- seconds between hits for the hits-per-10s slider. Always paced now: the custom hitreg toggle no longer
+	-- switches to normal hitreg. Returned unquantized so the schedule does not drift.
 	local function customHitsPeriod()
-		if not (CustomHitReg and CustomHits and CustomHitReg.Enabled) then return nil end
+		if not CustomHits then return nil end
 		local n = CustomHits.Value
 		if type(n) ~= 'number' then return nil end
 		local interval = 10 / math.max(math.min(n, 36), 1)
@@ -9088,7 +9088,7 @@ run(function()
 	CustomHitReg = Killaura:CreateToggle({
 		Name = 'custom hitreg',
 		Default = true,
-		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, 36 = paced at 36 per 10s, hold attack to hit, ignores swing only',
+		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. always paced at this rate, 36 = 36 per 10s, hold attack to hit, ignores swing only',
 		Function = function(callback)
 			if CustomHits then
 				CustomHits.Object.Visible = callback
