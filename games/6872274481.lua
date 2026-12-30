@@ -6853,6 +6853,8 @@ run(function()
 	local Sort
 	local SwingRange
 	local AttackRange
+	local AirHits
+	local AirHitChance
 	local AngleSlider
 	local Swing
 	local ContinueSwinging
@@ -7657,10 +7659,27 @@ run(function()
 		return inside
 	end
 
+	local AIR_HIT_BONUS = 2
+	local function airborneTarget(v)
+		local hum = v.Character and v.Character:FindFirstChildOfClass('Humanoid')
+		if hum then
+			local st = hum:GetState()
+			if hum.FloorMaterial == Enum.Material.Air or st == Enum.HumanoidStateType.Jumping or st == Enum.HumanoidStateType.Freefall then return true end
+		end
+		return v.RootPart ~= nil and math.abs(v.RootPart.AssemblyLinearVelocity.Y) > 3
+	end
+	local function airBonus(v)
+		if AirHits and AirHits.Enabled and airborneTarget(v) then return AIR_HIT_BONUS end
+		return 0
+	end
+	local function gatherRange()
+		return AttackRange.Value + ((AirHits and AirHits.Enabled) and AIR_HIT_BONUS or 0)
+	end
+
 	local function inReach(v)
 		local root = entitylib.character and entitylib.character.RootPart
 		if not root or not v or not v.RootPart then return false end
-		return (v.RootPart.Position - root.Position).Magnitude <= AttackRange.Value
+		return (v.RootPart.Position - root.Position).Magnitude <= AttackRange.Value + airBonus(v)
 	end
 
 	local function aliveTarget(v)
@@ -7735,7 +7754,7 @@ run(function()
 		if gatherCache and (tick() - gatherAt) < 0.05 then
 			return gatherCache[1], gatherCache[2]
 		end
-		local attackPlrs = capTargets(queryTargets(AttackRange.Value))
+		local attackPlrs = capTargets(queryTargets(gatherRange()))
 		local swingPlrs = AttackRange.Value == SwingRange.Value and attackPlrs or capTargets(queryTargets(SwingRange.Value))
 		gatherCache = {swingPlrs, attackPlrs}
 		gatherAt = tick()
@@ -7762,7 +7781,7 @@ run(function()
 		end
 		_fastAcqTime = now
 		_fastAcqRes = nil
-		_fastAcqRes = preferAngle(queryTargets(AttackRange.Value))[1]
+		_fastAcqRes = preferAngle(queryTargets(gatherRange()))[1]
 		return _fastAcqRes
 	end
 
@@ -8799,7 +8818,12 @@ run(function()
 		local selfPos = entitylib.character.RootPart.Position
 		local targetPos = tchar.PrimaryPart.Position
 		local dist = (targetPos - selfPos).Magnitude
-		if dist > AttackRange.Value then return false end
+		if dist > AttackRange.Value then
+			-- airborne targets get the extra studs only on a successful roll
+			if not (AirHits and AirHits.Enabled and dist <= AttackRange.Value + AIR_HIT_BONUS and airborneTarget(v) and math.random(1, 100) <= AirHitChance.Value) then
+				return false
+			end
+		end
 		if sword.tool.Name:find('summoner_claw') then
 			local clawNow = tick()
 			if dist > 0.01 and clawNow - (store.kaClawAt or 0) >= 0.6 then
@@ -9125,6 +9149,23 @@ run(function()
 		Suffix = function(val)
 			return val == 1 and 'stud' or 'studs'
 		end
+	})
+	AirHits = Killaura:CreateToggle({
+		Name = 'Air Hits',
+		Default = false,
+		Tooltip = 'lets the killaura reach airborne targets 2 studs past attack range, with the chance below',
+		Function = function(callback)
+			if AirHitChance then AirHitChance.Object.Visible = callback end
+		end
+	})
+	AirHitChance = Killaura:CreateSlider({
+		Name = 'Air Hit Chance',
+		Min = 0,
+		Max = 100,
+		Default = 100,
+		Suffix = '%',
+		Visible = false,
+		Tooltip = 'chance per swing that an airborne target gets the extra 2 studs'
 	})
 	AngleSlider = Killaura:CreateSlider({
 		Name = 'max angle',
