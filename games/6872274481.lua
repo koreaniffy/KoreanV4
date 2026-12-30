@@ -4826,7 +4826,7 @@ run(function()
 
         SwingSwordToggle = AutoClicker:CreateToggle({
             Name = 'Swing Sword',
-            Default = false,
+            Default = true,
             Function = function(callback)
                 if SwordCPS.Object then SwordCPS.Object.Visible = callback end
             end
