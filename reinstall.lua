@@ -1,6 +1,6 @@
 local commit
 pcall(function()
-	commit = readfile('aerov4/profiles/commit.txt')
+	commit = readfile('koreanv4/profiles/commit.txt')
 end)
 
 local function wipe(path)
@@ -14,14 +14,14 @@ local function wipe(path)
 	end
 end
 
-if isfolder('aerov4') then
-	wipe('aerov4')
+if isfolder('koreanv4') then
+	wipe('koreanv4')
 end
 
 pcall(function()
 	game:GetService('StarterGui'):SetCore('SendNotification', {
-		Title = 'aerov4',
-		Text = 'deleted aerov4, reinjecting now',
+		Title = 'KoreanV4',
+		Text = 'deleted koreanv4, reinjecting now',
 		Duration = 4
 	})
 end)

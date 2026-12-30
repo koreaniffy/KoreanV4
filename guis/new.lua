@@ -60,72 +60,72 @@ local uipallet = {
 }
 
 local getcustomassets = {
-	['aerov4/assets/new/add.png'] = 'rbxassetid://14368300605',
-	['aerov4/assets/new/alert.png'] = 'rbxassetid://14368301329',
-	['aerov4/assets/new/allowedicon.png'] = 'rbxassetid://14368302000',
-	['aerov4/assets/new/allowedtab.png'] = 'rbxassetid://14368302875',
-	['aerov4/assets/new/arrowmodule.png'] = 'rbxassetid://14473354880',
-	['aerov4/assets/new/back.png'] = 'rbxassetid://14368303894',
-	['aerov4/assets/new/bind.png'] = 'rbxassetid://14368304734',
-	['aerov4/assets/new/bindbkg.png'] = 'rbxassetid://14368305655',
-	['aerov4/assets/new/blatanticon.png'] = 'rbxassetid://14368306745',
-	['aerov4/assets/new/blockedicon.png'] = 'rbxassetid://14385669108',
-	['aerov4/assets/new/blockedtab.png'] = 'rbxassetid://14385672881',
-	['aerov4/assets/new/blur.png'] = 'rbxassetid://14898786664',
-	['aerov4/assets/new/blurnotif.png'] = 'rbxassetid://16738720137',
-	['aerov4/assets/new/close.png'] = 'rbxassetid://14368309446',
-	['aerov4/assets/new/closemini.png'] = 'rbxassetid://14368310467',
-	['aerov4/assets/new/colorpreview.png'] = 'rbxassetid://14368311578',
-	['aerov4/assets/new/combaticon.png'] = 'rbxassetid://14368312652',
-	['aerov4/assets/new/customsettings.png'] = 'rbxassetid://14403726449',
-	['aerov4/assets/new/discord.png'] = '',
-	['aerov4/assets/new/dots.png'] = 'rbxassetid://14368314459',
-	['aerov4/assets/new/edit.png'] = 'rbxassetid://14368315443',
-	['aerov4/assets/new/expandicon.png'] = 'rbxassetid://14368353032',
-	['aerov4/assets/new/expandright.png'] = 'rbxassetid://14368316544',
-	['aerov4/assets/new/expandup.png'] = 'rbxassetid://14368317595',
-	['aerov4/assets/new/friendstab.png'] = 'rbxassetid://14397462778',
-	['aerov4/assets/new/guisettings.png'] = 'rbxassetid://14368318994',
-	['aerov4/assets/new/guislider.png'] = 'rbxassetid://14368320020',
-	['aerov4/assets/new/guisliderrain.png'] = 'rbxassetid://14368321228',
-	['aerov4/assets/new/guiv4.png'] = 'rbxassetid://14368322199',
-	['aerov4/assets/new/guivape.png'] = 'rbxassetid://14657521312',
-	['aerov4/assets/new/info.png'] = 'rbxassetid://14368324807',
-	['aerov4/assets/new/inventoryicon.png'] = 'rbxassetid://14928011633',
-	['aerov4/assets/new/legit.png'] = 'rbxassetid://14425650534',
-	['aerov4/assets/new/legittab.png'] = 'rbxassetid://14426740825',
-	['aerov4/assets/new/miniicon.png'] = 'rbxassetid://14368326029',
-	['aerov4/assets/new/notification.png'] = 'rbxassetid://16738721069',
-	['aerov4/assets/new/overlaysicon.png'] = 'rbxassetid://14368339581',
-	['aerov4/assets/new/overlaystab.png'] = 'rbxassetid://14397380433',
-	['aerov4/assets/new/pin.png'] = 'rbxassetid://14368342301',
-	['aerov4/assets/new/star.png'] = 'rbxassetid://14368342301',
-	['aerov4/assets/new/profilesicon.png'] = 'rbxassetid://14397465323',
-	['aerov4/assets/new/radaricon.png'] = 'rbxassetid://14368343291',
-	['aerov4/assets/new/rainbow_1.png'] = 'rbxassetid://14368344374',
-	['aerov4/assets/new/rainbow_2.png'] = 'rbxassetid://14368345149',
-	['aerov4/assets/new/rainbow_3.png'] = 'rbxassetid://14368345840',
-	['aerov4/assets/new/rainbow_4.png'] = 'rbxassetid://14368346696',
-	['aerov4/assets/new/range.png'] = 'rbxassetid://14368347435',
-	['aerov4/assets/new/rangearrow.png'] = 'rbxassetid://14368348640',
-	['aerov4/assets/new/rendericon.png'] = 'rbxassetid://14368350193',
-	['aerov4/assets/new/rendertab.png'] = 'rbxassetid://14397373458',
-	['aerov4/assets/new/search.png'] = 'rbxassetid://14425646684',
-	['aerov4/assets/new/targetinfoicon.png'] = 'rbxassetid://14368354234',
-	['aerov4/assets/new/targetnpc1.png'] = 'rbxassetid://14497400332',
-	['aerov4/assets/new/targetnpc2.png'] = 'rbxassetid://14497402744',
-	['aerov4/assets/new/targetplayers1.png'] = 'rbxassetid://14497396015',
-	['aerov4/assets/new/targetplayers2.png'] = 'rbxassetid://14497397862',
-	['aerov4/assets/new/targetstab.png'] = 'rbxassetid://14497393895',
-	['aerov4/assets/new/textguiicon.png'] = 'rbxassetid://14368355456',
-	['aerov4/assets/new/textv4.png'] = 'rbxassetid://14368357095',
-	['aerov4/assets/new/textvape.png'] = 'rbxassetid://14368358200',
-	['aerov4/assets/new/utilityicon.png'] = 'rbxassetid://14368359107',
-	['aerov4/assets/new/vape.png'] = 'rbxassetid://14373395239',
-	['aerov4/assets/new/warning.png'] = 'rbxassetid://14368361552',
-	['aerov4/assets/new/worldicon.png'] = 'rbxassetid://14368362492',
-	['aerov4/assets/new/eyeopen.png'] = 'rbxassetid://85547987939285',
-	['aerov4/assets/new/eyeclosed.png'] = 'rbxassetid://129675456133478'
+	['koreanv4/assets/new/add.png'] = 'rbxassetid://14368300605',
+	['koreanv4/assets/new/alert.png'] = 'rbxassetid://14368301329',
+	['koreanv4/assets/new/allowedicon.png'] = 'rbxassetid://14368302000',
+	['koreanv4/assets/new/allowedtab.png'] = 'rbxassetid://14368302875',
+	['koreanv4/assets/new/arrowmodule.png'] = 'rbxassetid://14473354880',
+	['koreanv4/assets/new/back.png'] = 'rbxassetid://14368303894',
+	['koreanv4/assets/new/bind.png'] = 'rbxassetid://14368304734',
+	['koreanv4/assets/new/bindbkg.png'] = 'rbxassetid://14368305655',
+	['koreanv4/assets/new/blatanticon.png'] = 'rbxassetid://14368306745',
+	['koreanv4/assets/new/blockedicon.png'] = 'rbxassetid://14385669108',
+	['koreanv4/assets/new/blockedtab.png'] = 'rbxassetid://14385672881',
+	['koreanv4/assets/new/blur.png'] = 'rbxassetid://14898786664',
+	['koreanv4/assets/new/blurnotif.png'] = 'rbxassetid://16738720137',
+	['koreanv4/assets/new/close.png'] = 'rbxassetid://14368309446',
+	['koreanv4/assets/new/closemini.png'] = 'rbxassetid://14368310467',
+	['koreanv4/assets/new/colorpreview.png'] = 'rbxassetid://14368311578',
+	['koreanv4/assets/new/combaticon.png'] = 'rbxassetid://14368312652',
+	['koreanv4/assets/new/customsettings.png'] = 'rbxassetid://14403726449',
+	['koreanv4/assets/new/discord.png'] = '',
+	['koreanv4/assets/new/dots.png'] = 'rbxassetid://14368314459',
+	['koreanv4/assets/new/edit.png'] = 'rbxassetid://14368315443',
+	['koreanv4/assets/new/expandicon.png'] = 'rbxassetid://14368353032',
+	['koreanv4/assets/new/expandright.png'] = 'rbxassetid://14368316544',
+	['koreanv4/assets/new/expandup.png'] = 'rbxassetid://14368317595',
+	['koreanv4/assets/new/friendstab.png'] = 'rbxassetid://14397462778',
+	['koreanv4/assets/new/guisettings.png'] = 'rbxassetid://14368318994',
+	['koreanv4/assets/new/guislider.png'] = 'rbxassetid://14368320020',
+	['koreanv4/assets/new/guisliderrain.png'] = 'rbxassetid://14368321228',
+	['koreanv4/assets/new/guiv4.png'] = 'rbxassetid://14368322199',
+	['koreanv4/assets/new/guivape.png'] = 'rbxassetid://14657521312',
+	['koreanv4/assets/new/info.png'] = 'rbxassetid://14368324807',
+	['koreanv4/assets/new/inventoryicon.png'] = 'rbxassetid://14928011633',
+	['koreanv4/assets/new/legit.png'] = 'rbxassetid://14425650534',
+	['koreanv4/assets/new/legittab.png'] = 'rbxassetid://14426740825',
+	['koreanv4/assets/new/miniicon.png'] = 'rbxassetid://14368326029',
+	['koreanv4/assets/new/notification.png'] = 'rbxassetid://16738721069',
+	['koreanv4/assets/new/overlaysicon.png'] = 'rbxassetid://14368339581',
+	['koreanv4/assets/new/overlaystab.png'] = 'rbxassetid://14397380433',
+	['koreanv4/assets/new/pin.png'] = 'rbxassetid://14368342301',
+	['koreanv4/assets/new/star.png'] = 'rbxassetid://14368342301',
+	['koreanv4/assets/new/profilesicon.png'] = 'rbxassetid://14397465323',
+	['koreanv4/assets/new/radaricon.png'] = 'rbxassetid://14368343291',
+	['koreanv4/assets/new/rainbow_1.png'] = 'rbxassetid://14368344374',
+	['koreanv4/assets/new/rainbow_2.png'] = 'rbxassetid://14368345149',
+	['koreanv4/assets/new/rainbow_3.png'] = 'rbxassetid://14368345840',
+	['koreanv4/assets/new/rainbow_4.png'] = 'rbxassetid://14368346696',
+	['koreanv4/assets/new/range.png'] = 'rbxassetid://14368347435',
+	['koreanv4/assets/new/rangearrow.png'] = 'rbxassetid://14368348640',
+	['koreanv4/assets/new/rendericon.png'] = 'rbxassetid://14368350193',
+	['koreanv4/assets/new/rendertab.png'] = 'rbxassetid://14397373458',
+	['koreanv4/assets/new/search.png'] = 'rbxassetid://14425646684',
+	['koreanv4/assets/new/targetinfoicon.png'] = 'rbxassetid://14368354234',
+	['koreanv4/assets/new/targetnpc1.png'] = 'rbxassetid://14497400332',
+	['koreanv4/assets/new/targetnpc2.png'] = 'rbxassetid://14497402744',
+	['koreanv4/assets/new/targetplayers1.png'] = 'rbxassetid://14497396015',
+	['koreanv4/assets/new/targetplayers2.png'] = 'rbxassetid://14497397862',
+	['koreanv4/assets/new/targetstab.png'] = 'rbxassetid://14497393895',
+	['koreanv4/assets/new/textguiicon.png'] = 'rbxassetid://14368355456',
+	['koreanv4/assets/new/textv4.png'] = 'rbxassetid://14368357095',
+	['koreanv4/assets/new/textvape.png'] = 'rbxassetid://14368358200',
+	['koreanv4/assets/new/utilityicon.png'] = 'rbxassetid://14368359107',
+	['koreanv4/assets/new/vape.png'] = 'rbxassetid://14373395239',
+	['koreanv4/assets/new/warning.png'] = 'rbxassetid://14368361552',
+	['koreanv4/assets/new/worldicon.png'] = 'rbxassetid://14368362492',
+	['koreanv4/assets/new/eyeopen.png'] = 'rbxassetid://85547987939285',
+	['koreanv4/assets/new/eyeclosed.png'] = 'rbxassetid://129675456133478'
 }
 
 local isfile = isfile or function(file)
@@ -188,7 +188,7 @@ local function addBlur(parent, notif)
 	blur.Size = UDim2.new(1, 89, 1, 52)
 	blur.Position = UDim2.fromOffset(-48, -31)
 	blur.BackgroundTransparency = 1
-	blur.Image = getcustomasset('aerov4/assets/new/'..(notif and 'blurnotif' or 'blur')..'.png')
+	blur.Image = getcustomasset('koreanv4/assets/new/'..(notif and 'blurnotif' or 'blur')..'.png')
 	blur.ScaleType = Enum.ScaleType.Slice
 	blur.SliceCenter = Rect.new(52, 31, 261, 502)
 	blur.Parent = parent
@@ -212,7 +212,7 @@ local function addCloseButton(parent, offset)
 	close.BackgroundColor3 = Color3.new(1, 1, 1)
 	close.BackgroundTransparency = 1
 	close.AutoButtonColor = false
-	close.Image = getcustomasset('aerov4/assets/new/close.png')
+	close.Image = getcustomasset('koreanv4/assets/new/close.png')
 	close.ImageColor3 = color.Light(uipallet.Text, 0.2)
 	close.ImageTransparency = 0.5
 	close.Parent = parent
@@ -577,7 +577,7 @@ local function openMobileEditor()
 	gearImg.Size = UDim2.fromOffset(20, 20)
 	gearImg.Position = UDim2.fromScale(0.5, 0.5)
 	gearImg.BackgroundTransparency = 1
-	gearImg.Image = getcustomasset('aerov4/assets/new/guisettings.png')
+	gearImg.Image = getcustomasset('koreanv4/assets/new/guisettings.png')
 	gearImg.ImageColor3 = vapeCol
 	gearImg.ZIndex = 26
 	gearImg.Parent = settingsBtn
@@ -962,7 +962,7 @@ local function openMobileEditor()
 	sbIcon.Size = UDim2.fromOffset(14, 14)
 	sbIcon.Position = UDim2.new(1, -22, 0.5, -7)
 	sbIcon.BackgroundTransparency = 1
-	sbIcon.Image = getcustomasset('aerov4/assets/new/search.png')
+	sbIcon.Image = getcustomasset('koreanv4/assets/new/search.png')
 	sbIcon.ImageColor3 = color.Dark(uipallet.Text, 0.35)
 	sbIcon.ZIndex = 22
 	sbIcon.Parent = searchPanel
@@ -1478,7 +1478,7 @@ local function downloadFile(path, func)
 	if not isfile(path) then
 		createDownloader(path)
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..readfile('aerov4/profiles/commit.txt')..'/'..select(1, path:gsub('aerov4/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..readfile('koreanv4/profiles/commit.txt')..'/'..select(1, path:gsub('koreanv4/', '')), true)
 		end)
 		if not suc or type(res) ~= 'string' or res == '404: Not Found' then
 			error(tostring(res))
@@ -1492,13 +1492,13 @@ local function downloadFile(path, func)
 end
 
 local customAssets = {
-	['aerov4/assets/new/guivape.png'] = true,
-	['aerov4/assets/new/guiv4.png'] = true,
-	['aerov4/assets/new/textvape.png'] = true,
-	['aerov4/assets/new/textv4.png'] = true,
-	['aerov4/assets/new/vape.png'] = true,
-	['aerov4/assets/new/kiticon.png'] = true,
-	['aerov4/assets/new/legiticon.png'] = true
+	['koreanv4/assets/new/guivape.png'] = true,
+	['koreanv4/assets/new/guiv4.png'] = true,
+	['koreanv4/assets/new/textvape.png'] = true,
+	['koreanv4/assets/new/textv4.png'] = true,
+	['koreanv4/assets/new/vape.png'] = true,
+	['koreanv4/assets/new/kiticon.png'] = true,
+	['koreanv4/assets/new/legiticon.png'] = true
 }
 
 local customassetcache = {}
@@ -1506,7 +1506,7 @@ getcustomasset = function(path)
 	local cached = customassetcache[path]
 	if cached then return cached end
 	local result = ''
-	if assetfunction and (not inputService.TouchEnabled or path == 'aerov4/assets/new/eyeopen.png' or path == 'aerov4/assets/new/eyeclosed.png') then
+	if assetfunction and (not inputService.TouchEnabled or path == 'koreanv4/assets/new/eyeopen.png' or path == 'koreanv4/assets/new/eyeclosed.png') then
 		if isfile(path) or customAssets[path] then
 			local ok, res = pcall(downloadFile, path, assetfunction)
 			if ok and res and res ~= '' then result = res end
@@ -1569,7 +1569,7 @@ local function safeWrite(path, text)
 end
 
 local function profilePath(name)
-	return 'aerov4/profiles/'..name..mainapi.Place..'.txt'
+	return 'koreanv4/profiles/'..name..mainapi.Place..'.txt'
 end
 
 local function deleteProfileFiles(name)
@@ -1658,7 +1658,7 @@ local function removeTags(str)
 end
 
 do
-	local res = isfile('aerov4/profiles/color.txt') and loadJson('aerov4/profiles/color.txt')
+	local res = isfile('koreanv4/profiles/color.txt') and loadJson('koreanv4/profiles/color.txt')
 	if res then
 		uipallet.Main = res.Main and Color3.fromRGB(unpack(res.Main)) or uipallet.Main
 		uipallet.Text = res.Text and Color3.fromRGB(unpack(res.Text)) or uipallet.Text
@@ -2019,7 +2019,7 @@ components = {
 		preview.Size = UDim2.fromOffset(12, 12)
 		preview.Position = UDim2.new(1, -22, 0, 10)
 		preview.BackgroundTransparency = 1
-		preview.Image = getcustomasset('aerov4/assets/new/colorpreview.png')
+		preview.Image = getcustomasset('koreanv4/assets/new/colorpreview.png')
 		preview.ImageColor3 = Color3.fromHSV(optionapi.Hue, optionapi.Sat, optionapi.Value)
 		preview.ImageTransparency = 1 - optionapi.Opacity
 		preview.Parent = slider
@@ -2035,7 +2035,7 @@ components = {
 		expand.Size = UDim2.fromOffset(9, 5)
 		expand.Position = UDim2.fromOffset(4, 4)
 		expand.BackgroundTransparency = 1
-		expand.Image = getcustomasset('aerov4/assets/new/expandicon.png')
+		expand.Image = getcustomasset('koreanv4/assets/new/expandicon.png')
 		expand.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		expand.Parent = expandbutton
 		local rainbow = Instance.new('TextButton')
@@ -2048,17 +2048,17 @@ components = {
 		local rainbow1 = Instance.new('ImageLabel')
 		rainbow1.Size = UDim2.fromOffset(12, 12)
 		rainbow1.BackgroundTransparency = 1
-		rainbow1.Image = getcustomasset('aerov4/assets/new/rainbow_1.png')
+		rainbow1.Image = getcustomasset('koreanv4/assets/new/rainbow_1.png')
 		rainbow1.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		rainbow1.Parent = rainbow
 		local rainbow2 = rainbow1:Clone()
-		rainbow2.Image = getcustomasset('aerov4/assets/new/rainbow_2.png')
+		rainbow2.Image = getcustomasset('koreanv4/assets/new/rainbow_2.png')
 		rainbow2.Parent = rainbow
 		local rainbow3 = rainbow1:Clone()
-		rainbow3.Image = getcustomasset('aerov4/assets/new/rainbow_3.png')
+		rainbow3.Image = getcustomasset('koreanv4/assets/new/rainbow_3.png')
 		rainbow3.Parent = rainbow
 		local rainbow4 = rainbow1:Clone()
-		rainbow4.Image = getcustomasset('aerov4/assets/new/rainbow_4.png')
+		rainbow4.Image = getcustomasset('koreanv4/assets/new/rainbow_4.png')
 		rainbow4.Parent = rainbow
 		local knobholder = Instance.new('Frame')
 		knobholder.Name = 'Knob'
@@ -2333,7 +2333,7 @@ components = {
 		arrow.Size = UDim2.fromOffset(4, 8)
 		arrow.Position = UDim2.new(1, -17, 0, 11)
 		arrow.BackgroundTransparency = 1
-		arrow.Image = getcustomasset('aerov4/assets/new/expandright.png')
+		arrow.Image = getcustomasset('koreanv4/assets/new/expandright.png')
 		arrow.ImageColor3 = Color3.fromRGB(140, 140, 140)
 		arrow.Rotation = 90
 		arrow.Parent = button
@@ -2393,7 +2393,7 @@ components = {
 				ddSearchIcon.Size = UDim2.fromOffset(11, 11)
 				ddSearchIcon.Position = UDim2.fromOffset(7, 8)
 				ddSearchIcon.BackgroundTransparency = 1
-				ddSearchIcon.Image = getcustomasset('aerov4/assets/new/search.png')
+				ddSearchIcon.Image = getcustomasset('koreanv4/assets/new/search.png')
 				ddSearchIcon.ImageColor3 = color.Light(uipallet.Main, 0.37)
 				ddSearchIcon.Parent = ddSearchBar
 				local ddSearchBox = Instance.new('TextBox')
@@ -2819,7 +2819,7 @@ components = {
 		icon.Size = UDim2.fromOffset(18, 12)
 		icon.Position = UDim2.fromOffset(10, 15)
 		icon.BackgroundTransparency = 1
-		icon.Image = getcustomasset('aerov4/assets/new/targetstab.png')
+		icon.Image = getcustomasset('koreanv4/assets/new/targetstab.png')
 		icon.Parent = window
 		local title = Instance.new('TextLabel')
 		title.Name = 'Title'
@@ -2876,20 +2876,20 @@ components = {
 		
 		optionapi.Players = components.TargetsButton({
 			Position = UDim2.fromOffset(11, 45),
-			Icon = getcustomasset('aerov4/assets/new/targetplayers1.png'),
+			Icon = getcustomasset('koreanv4/assets/new/targetplayers1.png'),
 			IconSize = UDim2.fromOffset(15, 16),
 			IconParent = tool,
-			ToolIcon = getcustomasset('aerov4/assets/new/targetplayers2.png'),
+			ToolIcon = getcustomasset('koreanv4/assets/new/targetplayers2.png'),
 			ToolSize = UDim2.fromOffset(11, 12),
 			Tooltip = 'Players',
 			Function = optionsettings.Function
 		}, window, tool)
 		optionapi.NPCs = components.TargetsButton({
 			Position = UDim2.fromOffset(112, 45),
-			Icon = getcustomasset('aerov4/assets/new/targetnpc1.png'),
+			Icon = getcustomasset('koreanv4/assets/new/targetnpc1.png'),
 			IconSize = UDim2.fromOffset(12, 16),
 			IconParent = tool,
-			ToolIcon = getcustomasset('aerov4/assets/new/targetnpc2.png'),
+			ToolIcon = getcustomasset('koreanv4/assets/new/targetnpc2.png'),
 			ToolSize = UDim2.fromOffset(9, 12),
 			Tooltip = 'NPCs',
 			Function = optionsettings.Function
@@ -3177,7 +3177,7 @@ components = {
 		buttonicon.Size = UDim2.fromOffset(14, 12)
 		buttonicon.Position = UDim2.fromOffset(10, 14)
 		buttonicon.BackgroundTransparency = 1
-		buttonicon.Image = optionsettings.Icon or getcustomasset('aerov4/assets/new/allowedicon.png')
+		buttonicon.Image = optionsettings.Icon or getcustomasset('koreanv4/assets/new/allowedicon.png')
 		buttonicon.Parent = button
 		local buttontitle = Instance.new('TextLabel')
 		buttontitle.Name = 'Title'
@@ -3226,7 +3226,7 @@ components = {
 		icon.Size = optionsettings.TabSize or UDim2.fromOffset(19, 16)
 		icon.Position = UDim2.fromOffset(10, 13)
 		icon.BackgroundTransparency = 1
-		icon.Image = optionsettings.Tab or getcustomasset('aerov4/assets/new/allowedtab.png')
+		icon.Image = optionsettings.Tab or getcustomasset('koreanv4/assets/new/allowedtab.png')
 		icon.Parent = window
 		local title = Instance.new('TextLabel')
 		title.Name = 'Title'
@@ -3269,7 +3269,7 @@ components = {
 		addbutton.Size = UDim2.fromOffset(16, 16)
 		addbutton.Position = UDim2.new(1, -26, 0, 8)
 		addbutton.BackgroundTransparency = 1
-		addbutton.Image = getcustomasset('aerov4/assets/new/add.png')
+		addbutton.Image = getcustomasset('koreanv4/assets/new/add.png')
 		addbutton.ImageColor3 = optionsettings.Color
 		addbutton.ImageTransparency = 0.3
 		addbutton.Parent = addbkg
@@ -3285,7 +3285,7 @@ components = {
 		tlsearchicon.Size = UDim2.fromOffset(11, 11)
 		tlsearchicon.Position = UDim2.fromOffset(7, 8)
 		tlsearchicon.BackgroundTransparency = 1
-		tlsearchicon.Image = getcustomasset('aerov4/assets/new/search.png')
+		tlsearchicon.Image = getcustomasset('koreanv4/assets/new/search.png')
 		tlsearchicon.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		tlsearchicon.Parent = tlsearchbar
 		local tlsearchbox = Instance.new('TextBox')
@@ -3427,7 +3427,7 @@ components = {
 				close.BackgroundColor3 = Color3.new(1, 1, 1)
 				close.BackgroundTransparency = 1
 				close.AutoButtonColor = false
-				close.Image = getcustomasset('aerov4/assets/new/closemini.png')
+				close.Image = getcustomasset('koreanv4/assets/new/closemini.png')
 				close.ImageColor3 = color.Light(uipallet.Text, 0.2)
 				close.ImageTransparency = 0.5
 				close.Parent = object
@@ -3744,7 +3744,7 @@ components = {
 		knob.Position = UDim2.fromScale(0.5, 0.5)
 		knob.AnchorPoint = Vector2.new(0.5, 0.5)
 		knob.BackgroundTransparency = 1
-		knob.Image = getcustomasset('aerov4/assets/new/range.png')
+		knob.Image = getcustomasset('koreanv4/assets/new/range.png')
 		knob.ImageColor3 = Color3.fromHSV(mainapi.GUIColor.Hue, mainapi.GUIColor.Sat, mainapi.GUIColor.Value)
 		knob.Parent = knobholder
 		local knobholdermax = knobholder:Clone()
@@ -3757,7 +3757,7 @@ components = {
 		arrow.Size = UDim2.fromOffset(12, 6)
 		arrow.Position = UDim2.new(1, -56, 0, 10)
 		arrow.BackgroundTransparency = 1
-		arrow.Image = getcustomasset('aerov4/assets/new/rangearrow.png')
+		arrow.Image = getcustomasset('koreanv4/assets/new/rangearrow.png')
 		arrow.ImageColor3 = color.Light(uipallet.Main, 0.14)
 		arrow.Parent = slider
 		optionsettings.Function = optionsettings.Function or function() end
@@ -4010,7 +4010,7 @@ function mainapi:CreateGUI()
 	logo.Size = UDim2.fromOffset(76, 18)
 	logo.Position = UDim2.fromOffset(11, 10)
 	logo.BackgroundTransparency = 1
-	logo.Image = getcustomasset('aerov4/assets/new/guivape.png')
+	logo.Image = getcustomasset('koreanv4/assets/new/guivape.png')
 	logo.ImageColor3 = select(3, uipallet.Main:ToHSV()) > 0.5 and uipallet.Text or Color3.new(1, 1, 1)
 	logo.Parent = window
 	local logov4 = Instance.new('ImageLabel')
@@ -4018,7 +4018,7 @@ function mainapi:CreateGUI()
 	logov4.Size = UDim2.fromOffset(28, 16)
 	logov4.Position = UDim2.new(1, 1, 0, 1)
 	logov4.BackgroundTransparency = 1
-	logov4.Image = getcustomasset('aerov4/assets/new/guiv4.png')
+	logov4.Image = getcustomasset('koreanv4/assets/new/guiv4.png')
 	logov4.Parent = logo
 	local children = Instance.new('Frame')
 	children.Name = 'Children'
@@ -4042,7 +4042,7 @@ function mainapi:CreateGUI()
 	settingsicon.Size = UDim2.fromOffset(14, 14)
 	settingsicon.Position = UDim2.fromOffset(15, 12)
 	settingsicon.BackgroundTransparency = 1
-	settingsicon.Image = getcustomasset('aerov4/assets/new/guisettings.png')
+	settingsicon.Image = getcustomasset('koreanv4/assets/new/guisettings.png')
 	settingsicon.ImageColor3 = color.Light(uipallet.Main, 0.37)
 	settingsicon.Parent = settingsbutton
 	local settingspane = Instance.new('TextButton')
@@ -4069,7 +4069,7 @@ function mainapi:CreateGUI()
 	back.Size = UDim2.fromOffset(16, 16)
 	back.Position = UDim2.fromOffset(11, 13)
 	back.BackgroundTransparency = 1
-	back.Image = getcustomasset('aerov4/assets/new/back.png')
+	back.Image = getcustomasset('koreanv4/assets/new/back.png')
 	back.ImageColor3 = color.Light(uipallet.Main, 0.37)
 	back.Parent = settingspane
 	local settingsversion = Instance.new('TextLabel')
@@ -4078,7 +4078,7 @@ function mainapi:CreateGUI()
 	settingsversion.Position = UDim2.new(0, 0, 1, -16)
 	settingsversion.BackgroundTransparency = 1
 	settingsversion.Text = 'KoreanV4 '..mainapi.Version..' '..(
-		isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt'):sub(1, 6) or ''
+		isfile('koreanv4/profiles/commit.txt') and readfile('koreanv4/profiles/commit.txt'):sub(1, 6) or ''
 	)..' '
 	settingsversion.TextColor3 = color.Dark(uipallet.Text, 0.43)
 	settingsversion.TextXAlignment = Enum.TextXAlignment.Right
@@ -4132,7 +4132,7 @@ function mainapi:CreateGUI()
 		icon.Size = UDim2.fromOffset(12, 12)
 		icon.Position = UDim2.new(0.5, -6, 0, 5)
 		icon.BackgroundTransparency = 1
-		icon.Image = getcustomasset('aerov4/assets/new/bind.png')
+		icon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 		icon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		icon.Parent = bind
 		local label = Instance.new('TextLabel')
@@ -4166,13 +4166,13 @@ function mainapi:CreateGUI()
 		bind.MouseEnter:Connect(function()
 			label.Visible = false
 			icon.Visible = not label.Visible
-			icon.Image = getcustomasset('aerov4/assets/new/edit.png')
+			icon.Image = getcustomasset('koreanv4/assets/new/edit.png')
 			icon.ImageColor3 = color.Dark(uipallet.Text, 0.16)
 		end)
 		bind.MouseLeave:Connect(function()
 			label.Visible = true
 			icon.Visible = not label.Visible
-			icon.Image = getcustomasset('aerov4/assets/new/bind.png')
+			icon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 			icon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		end)
 		bind.MouseButton1Click:Connect(function()
@@ -4270,7 +4270,7 @@ function mainapi:CreateGUI()
 		arrow.Size = UDim2.fromOffset(4, 8)
 		arrow.Position = UDim2.new(1, -20, 0, 16)
 		arrow.BackgroundTransparency = 1
-		arrow.Image = getcustomasset('aerov4/assets/new/expandright.png')
+		arrow.Image = getcustomasset('koreanv4/assets/new/expandright.png')
 		arrow.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		arrow.Parent = button
 		optionapi.Name = categorysettings.Name
@@ -4349,7 +4349,7 @@ function mainapi:CreateGUI()
 		button.Position = UDim2.new(1, -29, 0, 7)
 		button.BackgroundTransparency = 1
 		button.AutoButtonColor = false
-		button.Image = getcustomasset('aerov4/assets/new/overlaysicon.png')
+		button.Image = getcustomasset('koreanv4/assets/new/overlaysicon.png')
 		button.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		button.Parent = bar
 		addCorner(button, UDim.new(1, 0))
@@ -4376,7 +4376,7 @@ function mainapi:CreateGUI()
 		icon.Size = UDim2.fromOffset(14, 12)
 		icon.Position = UDim2.fromOffset(10, 13)
 		icon.BackgroundTransparency = 1
-		icon.Image = getcustomasset('aerov4/assets/new/overlaystab.png')
+		icon.Image = getcustomasset('koreanv4/assets/new/overlaystab.png')
 		icon.ImageColor3 = uipallet.Text
 		icon.Parent = window
 		local title = Instance.new('TextLabel')
@@ -4578,7 +4578,7 @@ function mainapi:CreateGUI()
 		arrow.Size = UDim2.fromOffset(4, 8)
 		arrow.Position = UDim2.new(1, -20, 0, 16)
 		arrow.BackgroundTransparency = 1
-		arrow.Image = getcustomasset('aerov4/assets/new/expandright.png')
+		arrow.Image = getcustomasset('koreanv4/assets/new/expandright.png')
 		arrow.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		arrow.Parent = button
 		local settingspane = Instance.new('TextButton')
@@ -4605,7 +4605,7 @@ function mainapi:CreateGUI()
 		back.Size = UDim2.fromOffset(16, 16)
 		back.Position = UDim2.fromOffset(11, 13)
 		back.BackgroundTransparency = 1
-		back.Image = getcustomasset('aerov4/assets/new/back.png')
+		back.Image = getcustomasset('koreanv4/assets/new/back.png')
 		back.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		back.Parent = settingspane
 		addCorner(settingspane)
@@ -4851,7 +4851,7 @@ function mainapi:CreateGUI()
 		preview.Size = UDim2.fromOffset(12, 12)
 		preview.Position = UDim2.new(1, -22, 0, 10)
 		preview.BackgroundTransparency = 1
-		preview.Image = getcustomasset('aerov4/assets/new/colorpreview.png')
+		preview.Image = getcustomasset('koreanv4/assets/new/colorpreview.png')
 		preview.ImageColor3 = Color3.fromHSV(optionapi.Hue, 1, 1)
 		preview.Parent = slider
 		local valuebox = Instance.new('TextBox')
@@ -4879,7 +4879,7 @@ function mainapi:CreateGUI()
 		expandicon.Size = UDim2.fromOffset(9, 5)
 		expandicon.Position = UDim2.fromOffset(4, 4)
 		expandicon.BackgroundTransparency = 1
-		expandicon.Image = getcustomasset('aerov4/assets/new/expandicon.png')
+		expandicon.Image = getcustomasset('koreanv4/assets/new/expandicon.png')
 		expandicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		expandicon.Parent = expandbutton
 		local rainbow = Instance.new('TextButton')
@@ -4892,24 +4892,24 @@ function mainapi:CreateGUI()
 		local rainbow1 = Instance.new('ImageLabel')
 		rainbow1.Size = UDim2.fromOffset(12, 12)
 		rainbow1.BackgroundTransparency = 1
-		rainbow1.Image = getcustomasset('aerov4/assets/new/rainbow_1.png')
+		rainbow1.Image = getcustomasset('koreanv4/assets/new/rainbow_1.png')
 		rainbow1.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		rainbow1.Parent = rainbow
 		local rainbow2 = rainbow1:Clone()
-		rainbow2.Image = getcustomasset('aerov4/assets/new/rainbow_2.png')
+		rainbow2.Image = getcustomasset('koreanv4/assets/new/rainbow_2.png')
 		rainbow2.Parent = rainbow
 		local rainbow3 = rainbow1:Clone()
-		rainbow3.Image = getcustomasset('aerov4/assets/new/rainbow_3.png')
+		rainbow3.Image = getcustomasset('koreanv4/assets/new/rainbow_3.png')
 		rainbow3.Parent = rainbow
 		local rainbow4 = rainbow1:Clone()
-		rainbow4.Image = getcustomasset('aerov4/assets/new/rainbow_4.png')
+		rainbow4.Image = getcustomasset('koreanv4/assets/new/rainbow_4.png')
 		rainbow4.Parent = rainbow
 		local knob = Instance.new('ImageLabel')
 		knob.Name = 'Knob'
 		knob.Size = UDim2.fromOffset(26, 12)
 		knob.Position = UDim2.fromOffset(slidercolorpos[4] - 3, -5)
 		knob.BackgroundTransparency = 1
-		knob.Image = getcustomasset('aerov4/assets/new/guislider.png')
+		knob.Image = getcustomasset('koreanv4/assets/new/guislider.png')
 		knob.ImageColor3 = slidercolors[4]
 		knob.Parent = holder
 		optionsettings.Function = optionsettings.Function or function() end
@@ -4926,8 +4926,8 @@ function mainapi:CreateGUI()
 			ColorSequenceKeypoint.new(0, Color3.fromHSV(0, 0, 0)),
 			ColorSequenceKeypoint.new(1, Color3.fromHSV(optionapi.Hue, optionapi.Sat, 1))
 		}))
-		local normalknob = getcustomasset('aerov4/assets/new/guislider.png')
-		local rainbowknob = getcustomasset('aerov4/assets/new/guisliderrain.png')
+		local normalknob = getcustomasset('koreanv4/assets/new/guislider.png')
+		local rainbowknob = getcustomasset('koreanv4/assets/new/guisliderrain.png')
 		local rainbowthread
 
 		function optionapi:Save(tab)
@@ -5253,7 +5253,7 @@ function mainapi:CreateCategory(categorysettings)
 	pencil.Size = UDim2.fromOffset(16, 16)
 	pencil.Position = UDim2.fromOffset(6, 12)
 	pencil.BackgroundTransparency = 1
-	pencil.Image = getcustomasset('aerov4/assets/new/edit.png')
+	pencil.Image = getcustomasset('koreanv4/assets/new/edit.png')
 	pencil.ImageColor3 = Color3.fromRGB(190, 190, 190)
 	pencil.ZIndex = editbutton.ZIndex + 1
 	pencil.Parent = editbutton
@@ -5319,7 +5319,7 @@ function mainapi:CreateCategory(categorysettings)
 	arrow.Size = UDim2.fromOffset(9, 4)
 	arrow.Position = UDim2.fromOffset(9, 18)
 	arrow.BackgroundTransparency = 1
-	arrow.Image = getcustomasset('aerov4/assets/new/expandup.png')
+	arrow.Image = getcustomasset('koreanv4/assets/new/expandup.png')
 	arrow.ImageColor3 = Color3.fromRGB(140, 140, 140)
 	arrow.Rotation = 180
 	arrow.Parent = arrowbutton
@@ -5419,7 +5419,7 @@ function mainapi:CreateCategory(categorysettings)
 		bindicon.Size = UDim2.fromOffset(12, 12)
 		bindicon.Position = UDim2.new(0.5, -6, 0, 5)
 		bindicon.BackgroundTransparency = 1
-		bindicon.Image = getcustomasset('aerov4/assets/new/bind.png')
+		bindicon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 		bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		bindicon.Parent = bind
 		local bindtext = Instance.new('TextLabel')
@@ -5437,7 +5437,7 @@ function mainapi:CreateCategory(categorysettings)
 		bindcover.Size = UDim2.fromOffset(154, 40)
 		bindcover.BackgroundTransparency = 1
 		bindcover.Visible = false
-		bindcover.Image = getcustomasset('aerov4/assets/new/bindbkg.png')
+		bindcover.Image = getcustomasset('koreanv4/assets/new/bindbkg.png')
 		bindcover.ScaleType = Enum.ScaleType.Slice
 		bindcover.SliceCenter = Rect.new(0, 0, 141, 40)
 		bindcover.Parent = modulebutton
@@ -5457,13 +5457,13 @@ function mainapi:CreateCategory(categorysettings)
 		bind.MouseEnter:Connect(function()
 			bindtext.Visible = false
 			bindicon.Visible = true
-			bindicon.Image = getcustomasset('aerov4/assets/new/edit.png')
+			bindicon.Image = getcustomasset('koreanv4/assets/new/edit.png')
 			if not moduleapi.Enabled then bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.16) end
 		end)
 		bind.MouseLeave:Connect(function()
 			bindtext.Visible = #moduleapi.Bind > 0
 			bindicon.Visible = not bindtext.Visible
-			bindicon.Image = getcustomasset('aerov4/assets/new/bind.png')
+			bindicon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 			if not moduleapi.Enabled then
 				bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 			end
@@ -5488,7 +5488,7 @@ function mainapi:CreateCategory(categorysettings)
 		pinicon.Size = UDim2.fromOffset(12, 12)
 		pinicon.Position = UDim2.new(0.5, -6, 0, 5)
 		pinicon.BackgroundTransparency = 1
-		pinicon.Image = getcustomasset('aerov4/assets/new/star.png')
+		pinicon.Image = getcustomasset('koreanv4/assets/new/star.png')
 		pinicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 		pinicon.Parent = pinbutton
 		pinbutton.Parent = modulebutton
@@ -5807,7 +5807,7 @@ function mainapi:CreateCategory(categorysettings)
 		dots.Size = UDim2.fromOffset(3, 16)
 		dots.Position = UDim2.fromOffset(4, 12)
 		dots.BackgroundTransparency = 1
-		dots.Image = getcustomasset('aerov4/assets/new/dots.png')
+		dots.Image = getcustomasset('koreanv4/assets/new/dots.png')
 		dots.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		dots.Parent = dotsbutton
 		modulechildren.Size = UDim2.new(1, 0, 0, 0)
@@ -5836,7 +5836,7 @@ function mainapi:CreateCategory(categorysettings)
 		searchIcon.Size = UDim2.fromOffset(12, 12)
 		searchIcon.Position = UDim2.fromOffset(8, 9)
 		searchIcon.BackgroundTransparency = 1
-		searchIcon.Image = getcustomasset('aerov4/assets/new/search.png')
+		searchIcon.Image = getcustomasset('koreanv4/assets/new/search.png')
 		searchIcon.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		searchIcon.Parent = searchBarFrame
 		local searchBox = Instance.new('TextBox')
@@ -5906,7 +5906,7 @@ function mainapi:CreateCategory(categorysettings)
 		eyeIcon.Position = UDim2.fromOffset(4, 7)
 		eyeIcon.BackgroundTransparency = 1
 		eyeIcon.ScaleType = Enum.ScaleType.Fit
-		eyeIcon.Image = getcustomasset('aerov4/assets/new/eyeopen.png')
+		eyeIcon.Image = getcustomasset('koreanv4/assets/new/eyeopen.png')
 		eyeIcon.ImageColor3 = Color3.fromRGB(235, 235, 235)
 		eyeIcon.ZIndex = eyeButton.ZIndex + 1
 		eyeIcon.Parent = eyeButton
@@ -5941,7 +5941,7 @@ function mainapi:CreateCategory(categorysettings)
 			moduleTitle.Size = UDim2.new(1, editing and -84 or -51, 1, 0)
 			moduleTitle.TextTransparency = editing and self.Visible == false and 0.45 or 0
 			eyeButton.Visible = editing
-			eyeIcon.Image = getcustomasset('aerov4/assets/new/'..(self.Visible == false and 'eyeclosed.png' or 'eyeopen.png'))
+			eyeIcon.Image = getcustomasset('koreanv4/assets/new/'..(self.Visible == false and 'eyeclosed.png' or 'eyeopen.png'))
 			eyeIcon.ImageColor3 = self.Visible == false and Color3.fromRGB(155, 155, 155) or Color3.fromRGB(235, 235, 235)
 			if favbutton then
 				favbutton.Visible = editing or self.Visible ~= false
@@ -6076,7 +6076,7 @@ function mainapi:CreateCategory(categorysettings)
 			resetCover.Name = 'ResetCover'
 			resetCover.Size = UDim2.fromOffset(180, 40)
 			resetCover.BackgroundTransparency = 1
-			resetCover.Image = getcustomasset('aerov4/assets/new/bindbkg.png')
+			resetCover.Image = getcustomasset('koreanv4/assets/new/bindbkg.png')
 			resetCover.ScaleType = Enum.ScaleType.Slice
 			resetCover.SliceCenter = Rect.new(0, 0, 141, 40)
 			resetCover.Parent = modulebutton
@@ -6737,7 +6737,7 @@ function mainapi:CreateOverlay(categorysettings)
 	pin.Position = UDim2.new(1, -47, 0, 12)
 	pin.BackgroundTransparency = 1
 	pin.AutoButtonColor = false
-	pin.Image = getcustomasset('aerov4/assets/new/pin.png')
+	pin.Image = getcustomasset('koreanv4/assets/new/pin.png')
 	pin.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 	pin.Parent = window
 	local dotsbutton = Instance.new('TextButton')
@@ -6752,7 +6752,7 @@ function mainapi:CreateOverlay(categorysettings)
 	dots.Size = UDim2.fromOffset(3, 16)
 	dots.Position = UDim2.fromOffset(4, 12)
 	dots.BackgroundTransparency = 1
-	dots.Image = getcustomasset('aerov4/assets/new/dots.png')
+	dots.Image = getcustomasset('koreanv4/assets/new/dots.png')
 	dots.ImageColor3 = color.Light(uipallet.Main, 0.37)
 	dots.Parent = dotsbutton
 	local customchildren = Instance.new('Frame')
@@ -6929,7 +6929,7 @@ function mainapi:CreateCategoryList(categorysettings)
 	arrow.Size = UDim2.fromOffset(9, 4)
 	arrow.Position = UDim2.fromOffset(20, 19)
 	arrow.BackgroundTransparency = 1
-	arrow.Image = getcustomasset('aerov4/assets/new/expandup.png')
+	arrow.Image = getcustomasset('koreanv4/assets/new/expandup.png')
 	arrow.ImageColor3 = Color3.fromRGB(140, 140, 140)
 	arrow.Rotation = 180
 	arrow.Parent = arrowbutton
@@ -6956,7 +6956,7 @@ function mainapi:CreateCategoryList(categorysettings)
 	settings.Position = UDim2.new(1, -52, 0, 13)
 	settings.BackgroundTransparency = 1
 	settings.AutoButtonColor = false
-	settings.Image = getcustomasset('aerov4/assets/new/customsettings.png')
+	settings.Image = getcustomasset('koreanv4/assets/new/customsettings.png')
 	settings.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 	settings.Parent = window
 	local divider = Instance.new('Frame')
@@ -7011,7 +7011,7 @@ function mainapi:CreateCategoryList(categorysettings)
 	addbutton.Size = UDim2.fromOffset(16, 16)
 	addbutton.Position = UDim2.new(1, -26, 0, 8)
 	addbutton.BackgroundTransparency = 1
-	addbutton.Image = getcustomasset('aerov4/assets/new/add.png')
+	addbutton.Image = getcustomasset('koreanv4/assets/new/add.png')
 	addbutton.ImageColor3 = categorysettings.Color
 	addbutton.ImageTransparency = 0.3
 	addbutton.Parent = addbkg
@@ -7275,7 +7275,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				dots.Size = UDim2.fromOffset(3, 16)
 				dots.Position = UDim2.fromOffset(10, 11)
 				dots.BackgroundTransparency = 1
-				dots.Image = getcustomasset('aerov4/assets/new/dots.png')
+				dots.Image = getcustomasset('koreanv4/assets/new/dots.png')
 				dots.ImageColor3 = color.Light(uipallet.Main, 0.37)
 				dots.Parent = dotsbutton
 				local bind = Instance.new('TextButton')
@@ -7296,7 +7296,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				bindicon.Size = UDim2.fromOffset(12, 12)
 				bindicon.Position = UDim2.new(0.5, -6, 0, 5)
 				bindicon.BackgroundTransparency = 1
-				bindicon.Image = getcustomasset('aerov4/assets/new/bind.png')
+				bindicon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 				bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 				bindicon.Parent = bind
 				local bindtext = Instance.new('TextLabel')
@@ -7312,7 +7312,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				bind.MouseEnter:Connect(function()
 					bindtext.Visible = false
 					bindicon.Visible = not bindtext.Visible
-					bindicon.Image = getcustomasset('aerov4/assets/new/edit.png')
+					bindicon.Image = getcustomasset('koreanv4/assets/new/edit.png')
 					if v.Name ~= mainapi.Profile then
 						bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.16)
 					end
@@ -7320,7 +7320,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				bind.MouseLeave:Connect(function()
 					bindtext.Visible = #v.Bind > 0
 					bindicon.Visible = not bindtext.Visible
-					bindicon.Image = getcustomasset('aerov4/assets/new/bind.png')
+					bindicon.Image = getcustomasset('koreanv4/assets/new/bind.png')
 					if v.Name ~= mainapi.Profile then
 						bindicon.ImageColor3 = color.Dark(uipallet.Text, 0.43)
 					end
@@ -7330,7 +7330,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				bindcover.Size = UDim2.fromOffset(154, 38)
 				bindcover.BackgroundTransparency = 1
 				bindcover.Visible = false
-				bindcover.Image = getcustomasset('aerov4/assets/new/bindbkg.png')
+				bindcover.Image = getcustomasset('koreanv4/assets/new/bindbkg.png')
 				bindcover.ScaleType = Enum.ScaleType.Slice
 				bindcover.SliceCenter = Rect.new(0, 0, 141, 40)
 				bindcover.Parent = object
@@ -7464,7 +7464,7 @@ function mainapi:CreateCategoryList(categorysettings)
 				close.BackgroundColor3 = Color3.new(1, 1, 1)
 				close.BackgroundTransparency = 1
 				close.AutoButtonColor = false
-				close.Image = getcustomasset('aerov4/assets/new/closemini.png')
+				close.Image = getcustomasset('koreanv4/assets/new/closemini.png')
 				close.ImageColor3 = color.Light(uipallet.Text, 0.2)
 				close.ImageTransparency = 0.5
 				close.Parent = object
@@ -7647,7 +7647,7 @@ function mainapi:CreateSearch()
 	searchicon.Size = UDim2.fromOffset(14, 14)
 	searchicon.Position = UDim2.new(1, -23, 0, 11)
 	searchicon.BackgroundTransparency = 1
-	searchicon.Image = getcustomasset('aerov4/assets/new/search.png')
+	searchicon.Image = getcustomasset('koreanv4/assets/new/search.png')
 	searchicon.ImageColor3 = color.Light(uipallet.Main, 0.37)
 	searchicon.Parent = searchbkg
 	addBlur(searchbkg)
@@ -7932,7 +7932,7 @@ function mainapi:CreateLegit()
 	icon.Size = UDim2.fromOffset(16, 16)
 	icon.Position = UDim2.fromOffset(18, 13)
 	icon.BackgroundTransparency = 1
-	icon.Image = getcustomasset('aerov4/assets/new/legittab.png')
+	icon.Image = getcustomasset('koreanv4/assets/new/legittab.png')
 	icon.ImageColor3 = uipallet.Text
 	icon.Parent = window
 	local close = addCloseButton(window)
@@ -8007,7 +8007,7 @@ function mainapi:CreateLegit()
 		dots.Size = UDim2.fromOffset(2, 12)
 		dots.Position = UDim2.fromOffset(6, 6)
 		dots.BackgroundTransparency = 1
-		dots.Image = getcustomasset('aerov4/assets/new/dots.png')
+		dots.Image = getcustomasset('koreanv4/assets/new/dots.png')
 		dots.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		dots.Parent = dotsbutton
 		local shadow = Instance.new('TextButton')
@@ -8044,7 +8044,7 @@ function mainapi:CreateLegit()
 		back.Size = UDim2.fromOffset(16, 16)
 		back.Position = UDim2.fromOffset(11, 13)
 		back.BackgroundTransparency = 1
-		back.Image = getcustomasset('aerov4/assets/new/back.png')
+		back.Image = getcustomasset('koreanv4/assets/new/back.png')
 		back.ImageColor3 = color.Light(uipallet.Main, 0.37)
 		back.Parent = settingspane
 		addCorner(settingspane)
@@ -8281,7 +8281,7 @@ function mainapi:CreateNotification(title, text, duration, type)
 		notification.Position = notifPosition(corner, #notifStack)
 		notification.ZIndex = 5
 		notification.BackgroundTransparency = 1
-		notification.Image = getcustomasset('aerov4/assets/new/notification.png')
+		notification.Image = getcustomasset('koreanv4/assets/new/notification.png')
 		notification.ScaleType = Enum.ScaleType.Slice
 		notification.SliceCenter = Rect.new(7, 7, 9, 9)
 		notification.Parent = notifications
@@ -8320,7 +8320,7 @@ function mainapi:CreateNotification(title, text, duration, type)
 		iconshadow.Position = UDim2.fromOffset(-5, -8)
 		iconshadow.ZIndex = 5
 		iconshadow.BackgroundTransparency = 1
-		iconshadow.Image = getcustomasset('aerov4/assets/new/'..(type or 'info')..'.png')
+		iconshadow.Image = getcustomasset('koreanv4/assets/new/'..(type or 'info')..'.png')
 		iconshadow.ImageColor3 = Color3.new()
 		iconshadow.ImageTransparency = 0.5
 		iconshadow.Parent = notification
@@ -8444,8 +8444,8 @@ function mainapi:Load(skipgui, profile)
 	end
 
 	local guidata = {Categories = {}}
-	local guiFile = 'aerov4/profiles/'..self.Place..'.gui.txt'
-	local sharedGuiFile = 'aerov4/profiles/'..game.GameId..'.gui.txt'
+	local guiFile = 'koreanv4/profiles/'..self.Place..'.gui.txt'
+	local sharedGuiFile = 'koreanv4/profiles/'..game.GameId..'.gui.txt'
 	if not isfile(guiFile) and guiFile ~= sharedGuiFile and isfile(sharedGuiFile) then
 		pcall(function()
 			writefile(guiFile, readfile(sharedGuiFile))
@@ -8458,7 +8458,7 @@ function mainapi:Load(skipgui, profile)
 			guidata = result
 			guidata.Categories = type(guidata.Categories) == 'table' and guidata.Categories or {}
 		else
-			self:CreateNotification('aerov4', 'Failed to load GUI settings. Using defaults.', 10, 'alert')
+			self:CreateNotification('KoreanV4', 'Failed to load GUI settings. Using defaults.', 10, 'alert')
 		end
 
 		if type(guidata.MobileSettings) == 'table' then
@@ -8544,10 +8544,10 @@ function mainapi:Load(skipgui, profile)
 		if result then
 			savedata = result
 		else
-			self:CreateNotification('aerov4', 'Failed to load '..self.Profile..' profile. Creating a new one.', 10, 'alert')
+			self:CreateNotification('KoreanV4', 'Failed to load '..self.Profile..' profile. Creating a new one.', 10, 'alert')
 		end
 	else
-		self:CreateNotification('aerov4', 'No profile found. Creating new profile for '..self.Profile, 8, 'info')
+		self:CreateNotification('KoreanV4', 'No profile found. Creating new profile for '..self.Profile, 8, 'info')
 	end
 	for _, key in {'Categories', 'Modules', 'Legit'} do
 		if type(savedata[key]) ~= 'table' then
@@ -8694,7 +8694,7 @@ function mainapi:Load(skipgui, profile)
 		image.Size = UDim2.fromOffset(26, 26)
 		image.Position = UDim2.fromOffset(3, 3)
 		image.BackgroundTransparency = 1
-		image.Image = getcustomasset('aerov4/assets/new/vape.png')
+		image.Image = getcustomasset('koreanv4/assets/new/vape.png')
 		image.Parent = button
 		local buttoncorner = Instance.new('UICorner')
 		buttoncorner.Parent = button
@@ -8779,7 +8779,7 @@ function mainapi:Save(newprofile)
 		}
 	end
 
-	local guiFile = 'aerov4/profiles/'..self.Place..'.gui.txt'
+	local guiFile = 'koreanv4/profiles/'..self.Place..'.gui.txt'
 	guidata.Positions = {}
 	local oldgui = isfile(guiFile) and loadJson(guiFile)
 	if type(oldgui) == 'table' then
@@ -8946,7 +8946,7 @@ local scarcitybanner = Instance.new('TextLabel')
 scarcitybanner.Size = UDim2.fromScale(1, 0.02)
 scarcitybanner.Position = UDim2.fromScale(0, 0.97)
 scarcitybanner.BackgroundTransparency = 1
-scarcitybanner.Text = 'shitty ass aerov4 script gang gang'
+scarcitybanner.Text = 'shitty ass KoreanV4 script gang gang'
 scarcitybanner.TextScaled = true
 scarcitybanner.TextColor3 = Color3.new(1, 1, 1)
 scarcitybanner.TextStrokeTransparency = 0.5
@@ -9047,55 +9047,55 @@ mainapi:CreateGUI()
 mainapi.Categories.Main:CreateDivider()
 mainapi:CreateCategory({
 	Name = 'Favorites',
-	Icon = getcustomasset('aerov4/assets/new/star.png'),
+	Icon = getcustomasset('koreanv4/assets/new/star.png'),
 	Size = UDim2.fromOffset(15, 15)
 })
 
 mainapi:CreateCategory({
 	Name = 'Combat',
-	Icon = getcustomasset('aerov4/assets/new/combaticon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/combaticon.png'),
 	Size = UDim2.fromOffset(13, 14)
 })
 mainapi:CreateCategory({
 	Name = 'Blatant',
-	Icon = getcustomasset('aerov4/assets/new/blatanticon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/blatanticon.png'),
 	Size = UDim2.fromOffset(14, 14)
 })
 mainapi:CreateCategory({
 	Name = 'Render',
-	Icon = getcustomasset('aerov4/assets/new/rendericon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/rendericon.png'),
 	Size = UDim2.fromOffset(15, 14)
 })
 mainapi:CreateCategory({
 	Name = 'Utility',
-	Icon = getcustomasset('aerov4/assets/new/utilityicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/utilityicon.png'),
 	Size = UDim2.fromOffset(15, 14)
 })
 mainapi:CreateCategory({
 	Name = 'World',
-	Icon = getcustomasset('aerov4/assets/new/worldicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/worldicon.png'),
 	Size = UDim2.fromOffset(14, 14)
 })
 if game.GameId == 2619619496 and game.PlaceId ~= 6872265039 then
 	mainapi:CreateCategory({
 		Name = 'Kits',
-		Icon = getcustomasset('aerov4/assets/new/kiticon.png'),
+		Icon = getcustomasset('koreanv4/assets/new/kiticon.png'),
 		Size = UDim2.fromOffset(15, 15)
 	})
 end
 mainapi:CreateCategory({
 	Name = 'Inventory',
-	Icon = getcustomasset('aerov4/assets/new/inventoryicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/inventoryicon.png'),
 	Size = UDim2.fromOffset(15, 14)
 })
 mainapi:CreateCategory({
 	Name = 'Minigames',
-	Icon = getcustomasset('aerov4/assets/new/miniicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/miniicon.png'),
 	Size = UDim2.fromOffset(19, 12)
 })
 mainapi:CreateCategory({
 	Name = 'Legit',
-	Icon = getcustomasset('aerov4/assets/new/legiticon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/legiticon.png'),
 	Size = UDim2.fromOffset(15, 15)
 })
 mainapi.Categories.Main:CreateDivider('misc')
@@ -9111,7 +9111,7 @@ local friendscolor = {
 }
 local friendssettings = {
 	Name = 'Friends',
-	Icon = getcustomasset('aerov4/assets/new/friendstab.png'),
+	Icon = getcustomasset('koreanv4/assets/new/friendstab.png'),
 	Size = UDim2.fromOffset(17, 16),
 	Placeholder = 'Roblox username',
 	Color = Color3.fromRGB(5, 134, 105),
@@ -9164,7 +9164,7 @@ mainapi:Clean(friends.ColorUpdate)
 ]]
 local profilesCategory = mainapi:CreateCategoryList({
 	Name = 'Profiles',
-	Icon = getcustomasset('aerov4/assets/new/profilesicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/profilesicon.png'),
 	Size = UDim2.fromOffset(17, 10),
 	Position = UDim2.fromOffset(12, 16),
 	Placeholder = 'Type name',
@@ -9175,11 +9175,11 @@ local function getPremadeProfiles()
 	local premades = {}
 	local currentGame = tostring(mainapi.Place)
 	
-	if not isfolder('aerov4/profiles/premade') then
-		makefolder('aerov4/profiles/premade')
+	if not isfolder('koreanv4/profiles/premade') then
+		makefolder('koreanv4/profiles/premade')
 	end
 	
-	for _, file in pairs(listfiles('aerov4/profiles/premade')) do
+	for _, file in pairs(listfiles('koreanv4/profiles/premade')) do
 		local fileName = file:gsub('\\', '/'):match('.*/(.+)%.txt$')
 		if fileName then
 			local profileName = fileName:match('^(.+)'..currentGame..'$')
@@ -9232,7 +9232,7 @@ premadeIcon.Name = 'Icon'
 premadeIcon.Size = UDim2.fromOffset(20, 12)
 premadeIcon.Position = UDim2.fromOffset(20, 19)
 premadeIcon.BackgroundTransparency = 1
-premadeIcon.Image = getcustomasset('aerov4/assets/new/profilesicon.png')
+premadeIcon.Image = getcustomasset('koreanv4/assets/new/profilesicon.png')
 premadeIcon.ImageColor3 = Color3.fromRGB(5, 200, 160)
 premadeIcon.Parent = premadeWindow
 local premadeTitle = Instance.new('TextLabel')
@@ -9409,7 +9409,7 @@ local function showPreview(profileName, configData, info)
 	previewScroll.CanvasSize = UDim2.new()
 
 	if not configData then
-		local premadeFile = 'aerov4/profiles/premade/'..profileName..mainapi.Place..'.txt'
+		local premadeFile = 'koreanv4/profiles/premade/'..profileName..mainapi.Place..'.txt'
 		if not isfile(premadeFile) then
 			previewPlaceholder.Visible = true
 			previewPlaceholder.Text = 'file not found'
@@ -9754,8 +9754,8 @@ end
 
 local function exportFolder()
 	pcall(function()
-		if not isfolder('aerov4/exports') then
-			makefolder('aerov4/exports')
+		if not isfolder('koreanv4/exports') then
+			makefolder('koreanv4/exports')
 		end
 	end)
 end
@@ -9784,7 +9784,7 @@ local function exportConfig()
 		fileName = 'config'
 	end
 	exportFolder()
-	local path = 'aerov4/exports/'..fileName..'.aerocfg'
+	local path = 'koreanv4/exports/'..fileName..'.aerocfg'
 	local wrote = pcall(writefile, path, code)
 	local clip = setclipboard or toclipboard
 	local copied = clip and pcall(clip, code) or false
@@ -9815,7 +9815,7 @@ local function decodeConfig(text)
 	end
 	local code = (trimmed:gsub('%s', ''))
 	if code:sub(1, #exportPrefix) ~= exportPrefix then
-		return nil, 'not an aerov4 config'
+		return nil, 'not a KoreanV4 config'
 	end
 	local okDecode, json = pcall(b64decode, code:sub(#exportPrefix + 1))
 	local okWrap, wrapper = false, nil
@@ -9862,7 +9862,7 @@ local importLoadActive = false
 local function scanExports()
 	exportFolder()
 	local entries = {}
-	local okList, files = pcall(listfiles, 'aerov4/exports')
+	local okList, files = pcall(listfiles, 'koreanv4/exports')
 	if okList and type(files) == 'table' then
 		for _, file in ipairs(files) do
 			local path = (tostring(file):gsub('\\', '/'))
@@ -9998,7 +9998,7 @@ local function refreshImportList(keep)
 		emptyText.Size = UDim2.fromOffset(380, 70)
 		emptyText.Position = UDim2.fromOffset(0, 30)
 		emptyText.BackgroundTransparency = 1
-		emptyText.Text = 'no files yet\nput .aerocfg files in the folder\naerov4/exports'
+		emptyText.Text = 'no files yet\nput .aerocfg files in the folder\nkoreanv4/exports'
 		emptyText.TextColor3 = color.Dark(uipallet.Text, 0.5)
 		emptyText.TextSize = 13
 		emptyText.FontFace = uipallet.Font
@@ -10071,7 +10071,7 @@ local function loadEntry(entry)
 		name = 'default_imported'
 	end
 	exportFolder()
-	local temp = 'aerov4/exports/_import.tmp'
+	local temp = 'koreanv4/exports/_import.tmp'
 	if not pcall(writefile, temp, entry.wrapper.data) then
 		return false, 'could not write a temp file'
 	end
@@ -10172,12 +10172,12 @@ end
 profilesCategory:CreateButton({
 	Name = 'Export Config',
 	Function = exportConfig,
-	Tooltip = 'copies ur current config as a code and saves it to aerov4/exports'
+	Tooltip = 'copies ur current config as a code and saves it to koreanv4/exports'
 })
 profilesCategory:CreateButton({
 	Name = 'Import Config',
 	Function = openImportWindow,
-	Tooltip = 'pick a config file from aerov4/exports, look at it, then load it'
+	Tooltip = 'pick a config file from koreanv4/exports, look at it, then load it'
 })
 
 local function refreshPremadeWindow()
@@ -10208,7 +10208,7 @@ local function refreshPremadeWindow()
 		emptyIcon.Size = UDim2.fromOffset(40, 24)
 		emptyIcon.Position = UDim2.fromOffset(170, 30)
 		emptyIcon.BackgroundTransparency = 1
-		emptyIcon.Image = getcustomasset('aerov4/assets/new/profilesicon.png')
+		emptyIcon.Image = getcustomasset('koreanv4/assets/new/profilesicon.png')
 		emptyIcon.ImageColor3 = color.Dark(uipallet.Text, 0.7)
 		emptyIcon.Parent = emptyFrame
 		
@@ -10255,7 +10255,7 @@ local function refreshPremadeWindow()
 		configIcon.Size = UDim2.fromOffset(22, 13)
 		configIcon.Position = UDim2.fromOffset(20, 14)
 		configIcon.BackgroundTransparency = 1
-		configIcon.Image = getcustomasset('aerov4/assets/new/profilesicon.png')
+		configIcon.Image = getcustomasset('koreanv4/assets/new/profilesicon.png')
 		configIcon.ImageColor3 = accentColor
 		configIcon.Parent = configItem
 		
@@ -10338,7 +10338,7 @@ local function refreshPremadeWindow()
 		end
 		loadButton.MouseButton1Click:Connect(function()
 			if busy then return end
-			local premadeFile = 'aerov4/profiles/premade/'..profileName..mainapi.Place..'.txt'
+			local premadeFile = 'koreanv4/profiles/premade/'..profileName..mainapi.Place..'.txt'
 
 			if not isfile(premadeFile) then
 				busy = true
@@ -10463,7 +10463,7 @@ end
 local targets
 targets = mainapi:CreateCategoryList({
 	Name = 'Targets',
-	Icon = getcustomasset('aerov4/assets/new/friendstab.png'),
+	Icon = getcustomasset('koreanv4/assets/new/friendstab.png'),
 	Size = UDim2.fromOffset(17, 16),
 	Placeholder = 'Roblox username',
 	Function = function()
@@ -10486,9 +10486,9 @@ local function reloadVape()
 	shared.vapereload = true
 	local ok, err = pcall(function()
 		if shared.VapeDeveloper then
-			loadstring(readfile('aerov4/main.lua'), 'loader')()
+			loadstring(readfile('koreanv4/main.lua'), 'loader')()
 		else
-			local commit = isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt') or 'main'
+			local commit = isfile('koreanv4/profiles/commit.txt') and readfile('koreanv4/profiles/commit.txt') or 'main'
 			loadstring(game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..commit..'/main.lua', true))()
 		end
 	end)
@@ -10701,7 +10701,7 @@ guipane:CreateDropdown({
 	List = inputService.TouchEnabled and {'new', 'old'} or {'new', 'old', 'rise'},
 	Function = function(val, mouse)
 		if mouse then
-			pcall(writefile, 'aerov4/profiles/gui.txt', val)
+			pcall(writefile, 'koreanv4/profiles/gui.txt', val)
 			reloadVape()
 		end
 	end,
@@ -10832,7 +10832,7 @@ mainapi.Categories.Main:CreateBind()
 
 local textgui = mainapi:CreateOverlay({
 	Name = 'Text GUI',
-	Icon = getcustomasset('aerov4/assets/new/textguiicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/textguiicon.png'),
 	Size = UDim2.fromOffset(16, 12),
 	Position = UDim2.fromOffset(12, 14),
 	Function = function()
@@ -10966,8 +10966,8 @@ local textguimodules = textgui:CreateToggle({
 textguimoduleslist = textgui:CreateTextList({
 	Name = 'Blacklist',
 	Tooltip = 'Name of module to hide.',
-	Icon = getcustomasset('aerov4/assets/new/blockedicon.png'),
-	Tab = getcustomasset('aerov4/assets/new/blockedtab.png'),
+	Icon = getcustomasset('koreanv4/assets/new/blockedicon.png'),
+	Tab = getcustomasset('koreanv4/assets/new/blockedtab.png'),
 	TabSize = UDim2.fromOffset(21, 16),
 	Color = Color3.fromRGB(250, 50, 56),
 	Function = function()
@@ -11038,7 +11038,7 @@ textguicolorcustom = textgui:CreateColorSlider({
 local hudOverlay
 local hudLplr = cloneref(game:GetService('Players')).LocalPlayer
 local hudWidgets = {}
-local hudFile = 'aerov4/profiles/infohud.json'
+local hudFile = 'koreanv4/profiles/infohud.json'
 local hudPositions = {}
 pcall(function()
 	if isfile(hudFile) then
@@ -11236,7 +11236,7 @@ end
 
 hudOverlay = mainapi:CreateOverlay({
 	Name = 'Info HUD',
-	Icon = getcustomasset('aerov4/assets/new/radaricon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/radaricon.png'),
 	Size = UDim2.fromOffset(14, 14),
 	Position = UDim2.fromOffset(13, 13),
 	Function = function()
@@ -11435,7 +11435,7 @@ VapeLogo.BackgroundTransparency = 1
 VapeLogo.BorderSizePixel = 0
 VapeLogo.Visible = false
 VapeLogo.BackgroundColor3 = Color3.new()
-VapeLogo.Image = getcustomasset('aerov4/assets/new/textvape.png')
+VapeLogo.Image = getcustomasset('koreanv4/assets/new/textvape.png')
 VapeLogo.Parent = textgui.Children
 
 local lastside = textgui.Children.AbsolutePosition.X > (gui.AbsoluteSize.X / 2)
@@ -11457,7 +11457,7 @@ VapeLogoV4.Position = UDim2.new(1, 1, 0, 1)
 VapeLogoV4.BackgroundColor3 = Color3.new()
 VapeLogoV4.BackgroundTransparency = 1
 VapeLogoV4.BorderSizePixel = 0
-VapeLogoV4.Image = getcustomasset('aerov4/assets/new/textv4.png')
+VapeLogoV4.Image = getcustomasset('koreanv4/assets/new/textv4.png')
 VapeLogoV4.Parent = VapeLogo
 local VapeLogoShadow = VapeLogo:Clone()
 VapeLogoShadow.Position = UDim2.fromOffset(1, 1)
@@ -11527,7 +11527,7 @@ local targetinfoobj
 local targetinfobcolor
 targetinfoobj = mainapi:CreateOverlay({
 	Name = 'Target Info',
-	Icon = getcustomasset('aerov4/assets/new/targetinfoicon.png'),
+	Icon = getcustomasset('koreanv4/assets/new/targetinfoicon.png'),
 	Size = UDim2.fromOffset(14, 14),
 	Position = UDim2.fromOffset(12, 14),
 	CategorySize = 240,

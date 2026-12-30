@@ -10,7 +10,7 @@ local delfile = delfile or function(file) writefile(file, '') end
 local function downloadFile(path, func)
 	if not isfile(path) then
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..readfile('aerov4/profiles/commit.txt')..'/'..select(1, path:gsub('aerov4/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/koreaniffy/KoreanV4/'..readfile('koreanv4/profiles/commit.txt')..'/'..select(1, path:gsub('koreanv4/', '')), true)
 		end)
 		if not suc or res == '404: Not Found' then error(res) end
 		if path:find('%.lua') then
@@ -31,18 +31,18 @@ local function wipeFolder(path)
 	end
 end
 
-for _, folder in {'aerov4', 'aerov4/games', 'aerov4/profiles', 'aerov4/assets', 'aerov4/libraries', 'aerov4/guis'} do
+for _, folder in {'koreanv4', 'koreanv4/games', 'koreanv4/profiles', 'koreanv4/assets', 'koreanv4/libraries', 'koreanv4/guis'} do
 	if not isfolder(folder) then makefolder(folder) end
 end
 
-if not isfile('aerov4/profiles/commit.txt') then
-	writefile('aerov4/profiles/commit.txt', 'main')
+if not isfile('koreanv4/profiles/commit.txt') then
+	writefile('koreanv4/profiles/commit.txt', 'main')
 end
 
 local function downloadPremadeProfiles(commit)
 	local httpService = game:GetService('HttpService')
-	if not isfolder('aerov4/profiles/premade') then
-		makefolder('aerov4/profiles/premade')
+	if not isfolder('koreanv4/profiles/premade') then
+		makefolder('koreanv4/profiles/premade')
 	end
 	local success, response = pcall(function()
 		return game:HttpGet('https://api.github.com/repos/koreaniffy/KoreanV4/contents/profiles/premade?ref=' .. commit)
@@ -50,14 +50,14 @@ local function downloadPremadeProfiles(commit)
 	if success and response then
 		local ok, files = pcall(function() return httpService:JSONDecode(response) end)
 		if ok and type(files) == 'table' then
-			for _, old in listfiles('aerov4/profiles/premade') do
+			for _, old in listfiles('koreanv4/profiles/premade') do
 				pcall(function() if isfile(old) then delfile(old) end end)
 			end
 			for _, file in pairs(files) do
 				if file.name and file.name:find('.txt') and file.name ~= 'commit.txt' then
 					local baseName = (file.name:match('^(.-)%.txt$') or file.name):gsub('%d+$', '')
 					local fileId = (game.GameId == 2619619496) and game.GameId or game.PlaceId
-					local filePath = 'aerov4/profiles/premade/' .. baseName .. tostring(fileId) .. '.txt'
+					local filePath = 'koreanv4/profiles/premade/' .. baseName .. tostring(fileId) .. '.txt'
 					local ds, dc = pcall(function() return game:HttpGet(file.download_url, true) end)
 					if ds and dc and dc ~= '404: Not Found' then writefile(filePath, dc) end
 				end
@@ -67,8 +67,8 @@ local function downloadPremadeProfiles(commit)
 end
 
 if not shared.VapeDeveloper then
-	local commit = isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt') or ''
-	local latest = isfile('aerov4/profiles/latest.txt') and readfile('aerov4/profiles/latest.txt') or ''
+	local commit = isfile('koreanv4/profiles/commit.txt') and readfile('koreanv4/profiles/commit.txt') or ''
+	local latest = isfile('koreanv4/profiles/latest.txt') and readfile('koreanv4/profiles/latest.txt') or ''
 	if #commit ~= 40 then
 		local ok, res = pcall(function()
 			return game:HttpGet('https://api.github.com/repos/koreaniffy/KoreanV4/commits/main', true)
@@ -79,7 +79,7 @@ if not shared.VapeDeveloper then
 		end
 		if #commit ~= 40 then commit = 'main' end
 		latest = commit
-		pcall(writefile, 'aerov4/profiles/latest.txt', latest)
+		pcall(writefile, 'koreanv4/profiles/latest.txt', latest)
 	elseif #latest == 40 and latest ~= commit then
 		commit = latest
 	end
@@ -90,24 +90,24 @@ if not shared.VapeDeveloper then
 		if ok and res then
 			local h = res:match('"sha":"([a-f0-9]+)"')
 			if h and #h == 40 then
-				pcall(writefile, 'aerov4/profiles/latest.txt', h)
+				pcall(writefile, 'koreanv4/profiles/latest.txt', h)
 			end
 		end
 	end)
-	if commit ~= 'main' and (isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt') or '') ~= commit then
-		wipeFolder('aerov4')
-		wipeFolder('aerov4/games')
-		wipeFolder('aerov4/guis')
-		pcall(function() if isfile('aerov4/guis/new.lua') then delfile('aerov4/guis/new.lua') end end)
-		wipeFolder('aerov4/libraries')
+	if commit ~= 'main' and (isfile('koreanv4/profiles/commit.txt') and readfile('koreanv4/profiles/commit.txt') or '') ~= commit then
+		wipeFolder('koreanv4')
+		wipeFolder('koreanv4/games')
+		wipeFolder('koreanv4/guis')
+		pcall(function() if isfile('koreanv4/guis/new.lua') then delfile('koreanv4/guis/new.lua') end end)
+		wipeFolder('koreanv4/libraries')
 	end
-	local oldCommit = isfile('aerov4/profiles/commit.txt') and readfile('aerov4/profiles/commit.txt') or ''
-	writefile('aerov4/profiles/commit.txt', commit)
+	local oldCommit = isfile('koreanv4/profiles/commit.txt') and readfile('koreanv4/profiles/commit.txt') or ''
+	writefile('koreanv4/profiles/commit.txt', commit)
 	local needPremade = (oldCommit ~= commit)
 	if not needPremade then
 		needPremade = true
-		if isfolder('aerov4/profiles/premade') then
-			for _ in listfiles('aerov4/profiles/premade') do
+		if isfolder('koreanv4/profiles/premade') then
+			for _ in listfiles('koreanv4/profiles/premade') do
 				needPremade = false
 				break
 			end
@@ -118,6 +118,6 @@ if not shared.VapeDeveloper then
 	end
 end
 
-return loadstring(downloadFile('aerov4/main.lua'), 'main')({
+return loadstring(downloadFile('koreanv4/main.lua'), 'main')({
 	Closet = _args.Closet,
 })

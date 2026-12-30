@@ -5,7 +5,7 @@ local run = function(func)
 		return tostring(e)..'\n'..debug.traceback()
 	end)
 	if not ok then
-		warn('aerov4 lobby module failed: '..tostring(err))
+		warn('KoreanV4 lobby module failed: '..tostring(err))
 	end
 end
 local cloneref = cloneref or function(obj) return obj end
@@ -653,7 +653,7 @@ run(function()
 		blur.Size = UDim2.new(1, 89, 1, 52)
 		blur.Position = UDim2.fromOffset(-48, -31)
 		blur.BackgroundTransparency = 1
-		blur.Image = getcustomasset('aerov4/assets/new/blur.png')
+		blur.Image = getcustomasset('koreanv4/assets/new/blur.png')
 		blur.ScaleType = Enum.ScaleType.Slice
 		blur.SliceCenter = Rect.new(52, 31, 261, 502)
 		blur.Parent = parent
@@ -3081,7 +3081,7 @@ run(function()
 	})
 	NameBox = StreamerMode:CreateTextBox({
 		Name = 'name',
-		Default = 'aerov4 is so tuff',
+		Default = 'KoreanV4 is so tuff',
 		Placeholder = 'type a name...',
 		Darker = true,
 		Visible = false,

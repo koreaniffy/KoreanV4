@@ -4,8 +4,8 @@ local httpService = game:GetService('HttpService')
 local runService = game:GetService('RunService')
 local assetService = game:GetService('AssetService')
 local lplr = playersService.LocalPlayer
-local pack = 'aerov4/libraries/kitskinsmesh.lua'
-local extraPath = 'aerov4/kitskinsextra.json'
+local pack = 'koreanv4/libraries/kitskinsmesh.lua'
+local extraPath = 'koreanv4/kitskinsextra.json'
 local watermark = '--This watermark is used to delete the file if its cached, remove it to make the file persist after vape updates.\n' -- genius move by me btw
 local BODY = {
 	'Head', 'UpperTorso', 'LowerTorso',
@@ -52,7 +52,7 @@ end
 local function commitHash()
 	local commit = 'main'
 	pcall(function()
-		local saved = readfile('aerov4/profiles/commit.txt')
+		local saved = readfile('koreanv4/profiles/commit.txt')
 		if #saved == 40 then commit = saved end
 	end)
 	return commit
@@ -312,7 +312,7 @@ function lib.exportpack()
 		end
 	end
 	lines[#lines + 1] = '}'
-	writefile('aerov4/kitskinsmesh_export.lua', table.concat(lines, '\n'))
+	writefile('koreanv4/kitskinsmesh_export.lua', table.concat(lines, '\n'))
 	return #lines - 2
 end
 

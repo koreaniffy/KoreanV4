@@ -203,7 +203,7 @@ local function addBlur(parent)
 	blur.Size = UDim2.new(1, 89, 1, 52)
 	blur.Position = UDim2.fromOffset(-48, -31)
 	blur.BackgroundTransparency = 1
-	blur.Image = getcustomasset('aerov4/assets/new/blur.png')
+	blur.Image = getcustomasset('koreanv4/assets/new/blur.png')
 	blur.ScaleType = Enum.ScaleType.Slice
 	blur.SliceCenter = Rect.new(52, 31, 261, 502)
 	blur.Parent = parent
@@ -1481,7 +1481,7 @@ run(function()
 		if shared.vape ~= vape then return end
 		for name in remoteNames do
 			if remotes[name] == '' then
-				notif('aerov4', 'couldnt grab remote ' .. name:lower() .. ' so some stuff might not work rn', 10, 'alert')
+				notif('KoreanV4', 'couldnt grab remote ' .. name:lower() .. ' so some stuff might not work rn', 10, 'alert')
 			end
 		end
 	end)
@@ -5468,7 +5468,7 @@ run(function()
 	end
 	local function dumpState(on)
 		if not shotdump then
-			if on then notif('SilentAim', 'shotdump.lua is missing in aerov4/libraries', 6, 'alert') end
+			if on then notif('SilentAim', 'shotdump.lua is missing in koreanv4/libraries', 6, 'alert') end
 			return
 		end
 		shotdump.use('SilentAim', on, {entitylib = entitylib, bedwars = bedwars, vapeEvents = vapeEvents, notif = notif, prediction = prediction})
@@ -10844,7 +10844,7 @@ run(function()
 	})
 	NameBox = StreamerMode:CreateTextBox({
 		Name = 'name',
-		Default = 'aerov4 is so tuff',
+		Default = 'KoreanV4 is so tuff',
 		Placeholder = 'type a name...',
 		Darker = true,
 		Visible = false,
@@ -16048,7 +16048,7 @@ run(function()
 
 	StaffList = vape:CreateOverlay({
 		Name = 'Staff List',
-		Icon = getcustomasset('aerov4/assets/new/textguiicon.png'),
+		Icon = getcustomasset('koreanv4/assets/new/textguiicon.png'),
 		Size = UDim2.fromOffset(16, 12),
 		Position = UDim2.fromOffset(12, 14),
 		Function = function(callback)
@@ -20131,7 +20131,7 @@ run(function()
 						Size = UDim2.new(1, 89, 1, 52),
 						Position = UDim2.fromOffset(-48, -31),
 						BackgroundTransparency = 1,
-						Image = getcustomasset('aerov4/assets/new/blur.png'),
+						Image = getcustomasset('koreanv4/assets/new/blur.png'),
 						ScaleType = Enum.ScaleType.Slice,
 						SliceCenter = Rect.new(52, 31, 261, 502)
 					}),
@@ -28438,7 +28438,7 @@ run(function()
 	local loading = false
 	local loopId = 0
 	local choices = {}
-	local choice_file = 'aerov4/kitskinchoice.json'
+	local choice_file = 'koreanv4/kitskinchoice.json'
 
 	pcall(function()
 		if isfile(choice_file) then
@@ -28454,11 +28454,11 @@ run(function()
 	end
 
 	local function loadLibrary()
-		local path = 'aerov4/libraries/kitskins.lua'
+		local path = 'koreanv4/libraries/kitskins.lua'
 		if not isfile(path) then
 			local commit = 'main'
 			pcall(function()
-				local saved = readfile('aerov4/profiles/commit.txt')
+				local saved = readfile('koreanv4/profiles/commit.txt')
 				if #saved == 40 then commit = saved end
 			end)
 			local ok, body = pcall(function()
