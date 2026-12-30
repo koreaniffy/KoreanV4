@@ -2060,18 +2060,24 @@ run(function()
 					end
 	
 					if Face.Enabled and attacked[1] then
+						local root = entitylib.character and entitylib.character.RootPart
 						local targetRoot = attacked[1].Entity.RootPart
+						if root and targetRoot then
+							local faceAllowed = true
 							if AngleSlider.Value < 360 then
 								local camLook = gameCamera and gameCamera.CFrame.LookVector or root.CFrame.LookVector
 								local flatCam = camLook * Vector3.new(1, 0, 1)
 								local flatDelta = (targetRoot.Position - root.Position) * Vector3.new(1, 0, 1)
 								if flatCam.Magnitude > 0.001 and flatDelta.Magnitude > 1 then
 									local camAngle = math.acos(math.clamp(flatCam.Unit:Dot(flatDelta.Unit), -1, 1))
-									if camAngle > math.rad(AngleSlider.Value) / 2 then return end
+									if camAngle > math.rad(AngleSlider.Value) / 2 then faceAllowed = false end
 								end
 							end
-							local vec = targetRoot.Position * Vector3.new(1, 0, 1)
-						entitylib.character.RootPart.CFrame = CFrame.lookAt(entitylib.character.RootPart.Position, Vector3.new(vec.X, entitylib.character.RootPart.Position.Y + 0.01, vec.Z))
+							if faceAllowed then
+								local vec = targetRoot.Position * Vector3.new(1, 0, 1)
+								root.CFrame = CFrame.lookAt(root.Position, Vector3.new(vec.X, root.Position.Y + 0.01, vec.Z))
+							end
+						end
 					end
 	
 					task.wait()
