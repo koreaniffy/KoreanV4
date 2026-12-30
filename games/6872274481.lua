@@ -4143,6 +4143,8 @@ run(function()
 	local AimPart
 	local PriorityMode
 	local WorkWithProjectiles
+	local ShakeToggle
+	local ShakeAmount
 	local projRayCheck = RaycastParams.new()
 	projRayCheck.FilterType = Enum.RaycastFilterType.Include
 
@@ -4183,6 +4185,23 @@ run(function()
 	local FLICK_ANGLE = math.rad(0.6)
 	local FLICK_PAUSE = 0.12
 	local DEADZONE = math.rad(0.4)
+	local shakeYaw, shakePitch = 0, 0
+	local shakeGoalYaw, shakeGoalPitch = 0, 0
+	local shakeRetargetAt = 0
+	local function applyShake(dt)
+		if not (ShakeToggle and ShakeToggle.Enabled and ShakeAmount) then return end
+		local amp = math.rad(ShakeAmount.Value / 10)
+		local now = tick()
+		if now >= shakeRetargetAt then
+			shakeGoalYaw = (math.random() * 2 - 1) * amp
+			shakeGoalPitch = (math.random() * 2 - 1) * amp
+			shakeRetargetAt = now + 0.06 + math.random() * 0.1
+		end
+		local k = 1 - (1 - 0.35) ^ (dt * 60)
+		shakeYaw += (shakeGoalYaw - shakeYaw) * k
+		shakePitch += (shakeGoalPitch - shakePitch) * k
+		gameCamera.CFrame = gameCamera.CFrame * CFrame.Angles(shakePitch, shakeYaw, 0)
+	end
 
 	local function getAimStrength(speedVal, smoothVal)
 		local n = math.clamp((speedVal - 1) / 19, 0, 1)
@@ -4444,7 +4463,7 @@ run(function()
 					end
 					lastLook = look
 					lastLookAt = now
-					if now < flickUntil or errAngle < math.max(DEADZONE * (1 - power), 0.0001) then return end
+					if now < flickUntil or errAngle < math.max(DEADZONE * (1 - power), 0.0001) then applyShake(dt) return end
 
 					alpha = 1 - (1 - alpha) ^ (dt * 60)
 					local weight = 1 - 0.6 * (1 - power) * math.clamp(errAngle / math.rad(40), 0, 1)
@@ -4452,6 +4471,7 @@ run(function()
 					local targetCFrame = CFrame.lookAt(camCFrame.Position, aimPosition)
 					gameCamera.CFrame = camCFrame:Lerp(targetCFrame, math.clamp(step / errAngle, 0, 1))
 					lastLook = gameCamera.CFrame.LookVector
+					applyShake(dt)
 				end))
 			else
 				lockedTarget = nil
@@ -4552,6 +4572,24 @@ run(function()
 		Name = 'Work With Projectiles',
 		Default = false,
 		Tooltip = 'aims where they gonna be when ur holdin a bow or any projectile'
+	})
+
+	ShakeToggle = AimAssist:CreateToggle({
+		Name = 'Shake',
+		Default = false,
+		Tooltip = 'adds a small random camera wobble while aim assist is pulling',
+		Function = function(callback)
+			if ShakeAmount then ShakeAmount.Object.Visible = callback end
+		end
+	})
+
+	ShakeAmount = AimAssist:CreateSlider({
+		Name = 'Shake Amount',
+		Min = 1,
+		Max = 30,
+		Default = 5,
+		Visible = false,
+		Tooltip = 'wobble size in tenths of a degree, 5 is 0.5 degrees'
 	})
 
 	task.defer(function()
