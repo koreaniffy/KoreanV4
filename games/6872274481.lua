@@ -7253,12 +7253,30 @@ run(function()
 		end
 	end
 
+	-- seconds between hits for the hits-per-10s slider when custom hitreg is on, or nil for normal hitreg
+	-- unquantized so the schedule does not drift; N per 10s is exactly 10 / N seconds
+	local function customHitsPeriod()
+		if not (CustomHitReg and CustomHits and CustomHitReg.Enabled) then return nil end
+		local n = CustomHits.Value
+		if type(n) ~= 'number' then return nil end
+		return 10 / math.max(math.min(n, 36), 1)
+	end
+
+	-- paced hitreg only fires while the attack button is held: mouse button 1, or R2 on any connected gamepad
+	local function attackHeld()
+		if inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return true end
+		for _, pad in inputService:GetConnectedGamepads() do
+			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
+		end
+		return false
+	end
+
 	local function getAttackDelay(meta, sword)
 		local speed = liveSpeed(sword, meta.sword and meta.sword.attackSpeed or 0.3)
 		local fury = furyMultiplier()
-		if CustomHitReg and CustomHits and CustomHitReg.Enabled and fury >= 1 and CustomHits.Value < 36 then
-			local interval = 10 / math.max(CustomHits.Value, 1)
-			return quantize240(CustomHits.Value >= 33 and interval / 2 or interval)
+		local customPeriod = customHitsPeriod()
+		if customPeriod and fury >= 1 then
+			return customPeriod
 		end
 		if fury < 1 and math.abs(speed - 0.3) < 0.0001 then
 			return 13.5 / 60
@@ -7460,6 +7478,7 @@ run(function()
 	local function computeAttackData()
 		if not entitylib.isAlive then return false end
 		if MouseOnly and MouseOnly.Enabled and not inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return false end
+		if customHitsPeriod() and not attackHeld() then return false end
 		local casting = lplr:GetAttribute('IsCasting')
 		if casting ~= nil and casting ~= false and casting ~= 0 and casting ~= '' then
 			if casting == true then return false end
@@ -7495,7 +7514,7 @@ run(function()
 				return false
 			end
 		end
-		if LegitAura and LegitAura.Enabled then
+		if LegitAura and LegitAura.Enabled and not customHitsPeriod() then
 			local now = tick()
 			local lastSwing = bedwars.SwordController and bedwars.SwordController.lastSwing
 			local recentManual = type(lastSwing) == 'number' and now - lastSwing <= 0.25
@@ -7688,7 +7707,7 @@ run(function()
 	end
 
 	local function hasNewSwing()
-		if not LegitAura or not LegitAura.Enabled then return true end
+		if not LegitAura or not LegitAura.Enabled or customHitsPeriod() then return true end
 		local controller = bedwars.SwordController
 		local swing = controller and controller.lastSwing or 0
 		local serial = store.kaAutoSwingSerial or 0
@@ -8660,7 +8679,7 @@ run(function()
 			hs.on = false
 			return nil
 		end
-		if CustomHitReg and CustomHitReg.Enabled and CustomHits and CustomHits.Value < 36 then
+		if customHitsPeriod() then
 			hs.on = false
 			return nil
 		end
@@ -8768,7 +8787,14 @@ run(function()
 		if kaFuryActive then
 			kaLastSrv = srvNow
 		elseif kaLastSrv > 0 then
-			kaLastSrv = math.max(kaLastSrv + kaPeriod, srvNow)
+			local nextAt = kaLastSrv + kaPeriod
+			if customHitsPeriod() then
+				-- paced hits keep the ideal grid: a late frame does not push the grid back, so the count per 10s holds at N
+				if srvNow - nextAt > kaPeriod then nextAt = srvNow end
+				kaLastSrv = nextAt
+			else
+				kaLastSrv = math.max(nextAt, srvNow)
+			end
 		else
 			kaLastSrv = srvNow
 		end
@@ -9060,7 +9086,7 @@ run(function()
 	})
 	CustomHitReg = Killaura:CreateToggle({
 		Name = 'custom hitreg',
-		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off or 36 = normal hitreg',
+		Tooltip = 'pick how many hits u get every 10s. the server caps it around 33 so 34 and 35 act like max. off = normal hitreg, otherwise paced at that rate, hold attack to hit, ignores swing only',
 		Function = function(callback)
 			if CustomHits then
 				CustomHits.Object.Visible = callback
