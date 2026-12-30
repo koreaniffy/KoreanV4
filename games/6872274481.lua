@@ -7467,9 +7467,19 @@ run(function()
 		return false
 	end
 
+	-- paced hitreg only fires while the attack button is held: mouse button 1, or R2 on any connected gamepad
+	local function attackHeld()
+		if inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return true end
+		for _, pad in inputService:GetConnectedGamepads() do
+			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
+		end
+		return false
+	end
+
 	local function computeAttackData()
 		if not entitylib.isAlive then return false end
 		if MouseOnly and MouseOnly.Enabled and not inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return false end
+		if customHitsPeriod() and not attackHeld() then return false end
 		local casting = lplr:GetAttribute('IsCasting')
 		if casting ~= nil and casting ~= false and casting ~= 0 and casting ~= '' then
 			if casting == true then return false end
