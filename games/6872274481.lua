@@ -9085,7 +9085,7 @@ run(function()
 	SwingRange = Killaura:CreateSlider({
 		Name = 'swing range',
 		Min = 1,
-		Max = 24,
+		Max = 50,
 		Default = 24,
 		Suffix = function(val)
 			return val == 1 and 'stud' or 'studs'
@@ -9104,7 +9104,7 @@ run(function()
 	AttackRange = Killaura:CreateSlider({
 		Name = 'attack range',
 		Min = 1,
-		Max = 30,
+		Max = 50,
 		Default = 30,
 		Function = function()
 			pcall(function() vape:UpdateTextGUI() end)
