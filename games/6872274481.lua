@@ -4696,8 +4696,12 @@ run(function()
         local padType
         local padStarted = false
         local function isHeld()
-            return inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
-                or (padType ~= nil and inputService:IsGamepadButtonDown(padType, Enum.KeyCode.ButtonR2))
+            if inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return true end
+            -- check every connected pad, so R2 counts on console even when padType was never set
+            for _, pad in inputService:GetConnectedGamepads() do
+                if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
+            end
+            return false
         end
         local workspace_GetServerTimeNow = function() return workspace:GetServerTimeNow() end
 
