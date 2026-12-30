@@ -7409,6 +7409,15 @@ run(function()
 	end
 
 	local kaTokens, kaTokenAt, kaThrottled, kaNoSwing = 1, 0, 0, 0
+	-- timestamps of hits the client actually sent, for the sent-per-10s readout
+	local kaSentLog = {}
+	local function sentLast10()
+		local now = os.clock()
+		while kaSentLog[1] and now - kaSentLog[1] > 10 do
+			table.remove(kaSentLog, 1)
+		end
+		return #kaSentLog
+	end
 
 	local kaSendLog, kaSendHead, kaSendCount = {}, 1, 0
 	local function budgetUsed(now)
@@ -8849,6 +8858,7 @@ run(function()
 		if not FireAttackRemote(weaponInstance(sword.tool), tchar, selfPos, targetPos, weaponReach) then
 			return false
 		end
+		kaSentLog[#kaSentLog + 1] = os.clock()
 		local srvNow = workspace:GetServerTimeNow()
 		store.attackReach = (dist * 100) // 1 / 100
 		store.attackReachUpdate = tick() + 1
@@ -9136,11 +9146,12 @@ run(function()
 		local range = AttackRange and AttackRange.Value or 0
 		local target = store.KillauraTarget
 		local root = entitylib.isAlive and entitylib.character and entitylib.character.RootPart
+		local paced = customHitsPeriod() and ('  ·  sent '..sentLast10()..'/10s') or ''
 		if root and target and target.RootPart then
 			local distance = (target.RootPart.Position - root.Position).Magnitude
-			return string.format('%d  %d studs', math.floor(range + 0.5), math.floor(distance + 0.5))
+			return string.format('%d  %d studs', math.floor(range + 0.5), math.floor(distance + 0.5))..paced
 		end
-		return tostring(range)
+		return tostring(range)..paced
 	end
 	AttackRange = Killaura:CreateSlider({
 		Name = 'attack range',
