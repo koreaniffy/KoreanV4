@@ -9056,8 +9056,8 @@ run(function()
 	AttackRange = Killaura:CreateSlider({
 		Name = 'attack range',
 		Min = 1,
-		Max = 22,
-		Default = 14,
+		Max = 30,
+		Default = 30,
 		Function = function()
 			pcall(function() vape:UpdateTextGUI() end)
 		end,
