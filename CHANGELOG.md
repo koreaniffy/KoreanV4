@@ -29,8 +29,8 @@
 
 ### Universal (`games/universal.lua`)
 - `57294b9` Shake toggle and Shake Amount slider in the AimAssist. Adds a bounded mouse wobble in pixels while aim assist is pulling.
+- `f98dfae` Guarded the cone check against zero vectors, so targets directly above or below are no longer NaN.
 - `c4dd388` Fixed the Face target block: an undefined `root` caused an error every frame, and a cone miss returned from the whole killaura.
 
 ### Open
-- Universal killaura cone check still uses `.Unit` on a zero vector for targets directly above or below (NaN, passes the cone).
 - Paced hitreg results are unverified in-game. The readout shows whether the client sends the slider rate; the server's acceptance rate is not known.
