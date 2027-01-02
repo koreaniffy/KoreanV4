@@ -7414,6 +7414,12 @@ run(function()
 	-- due slots where the send was refused by a gate, one entry per slot
 	local kaDroppedLog = {}
 	local kaDropMark = nil
+	-- the gate that refused the most recent send attempt
+	local kaRefuseReason = 'unknown'
+	local function refuse(reason)
+		kaRefuseReason = reason
+		return false
+	end
 	local function countLast10(log)
 		local now = os.clock()
 		while log[1] and now - log[1] > 10 do
@@ -7425,7 +7431,23 @@ run(function()
 		return countLast10(kaSentLog)
 	end
 	local function droppedLast10()
-		return countLast10(kaDroppedLog)
+		local now = os.clock()
+		while kaDroppedLog[1] and now - kaDroppedLog[1][1] > 10 do
+			table.remove(kaDroppedLog, 1)
+		end
+		local tally, order = {}, {}
+		for _, e in kaDroppedLog do
+			if not tally[e[2]] then
+				tally[e[2]] = 0
+				order[#order + 1] = e[2]
+			end
+			tally[e[2]] += 1
+		end
+		local parts = {}
+		for _, r in order do
+			parts[#parts + 1] = r..' '..tally[r]
+		end
+		return #kaDroppedLog..(#parts > 0 and ' ('..table.concat(parts, ', ')..')' or '')
 	end
 
 	local kaSendLog, kaSendHead, kaSendCount = {}, 1, 0
@@ -8830,19 +8852,19 @@ run(function()
 	end
 
 	local function attemptFire()
-		if fast.busy or hs.wasDown then return false end
+		if fast.busy or hs.wasDown then return refuse('busy or down') end
 		if not hasNewSwing() then
 			kaNoSwing += 1
-			return false
+			return refuse('no swing')
 		end
 		local v = resolveTarget()
-		if not v then return false end
+		if not v then return refuse('no target') end
 		local sword, meta = getAttackData()
-		if not sword or not meta then return false end
+		if not sword or not meta then return refuse('no weapon') end
 		local char = lplr.Character
-		if not char or not char.PrimaryPart then return false end
+		if not char or not char.PrimaryPart then return refuse('no character') end
 		local tchar = v.Character
-		if not tchar or not tchar.PrimaryPart then return false end
+		if not tchar or not tchar.PrimaryPart then return refuse('no target character') end
 		hs.char = tchar
 		local selfPos = entitylib.character.RootPart.Position
 		local targetPos = tchar.PrimaryPart.Position
@@ -8850,7 +8872,7 @@ run(function()
 		if dist > AttackRange.Value then
 			-- airborne targets get the extra studs only on a successful roll
 			if not (AirHits and AirHits.Enabled and dist <= AttackRange.Value + AIR_HIT_BONUS and airborneTarget(v) and math.random(1, 100) <= AirHitChance.Value) then
-				return false
+				return refuse('range')
 			end
 		end
 		if sword.tool.Name:find('summoner_claw') then
@@ -8865,12 +8887,12 @@ run(function()
 					})
 				end)
 			end
-			return false
+			return refuse('claw')
 		end
 		local weaponReach = meta.sword and tonumber(meta.sword.attackRange) or nil
-		if not takeToken() then return false end
+		if not takeToken() then return refuse('token') end
 		if not FireAttackRemote(weaponInstance(sword.tool), tchar, selfPos, targetPos, weaponReach) then
-			return false
+			return refuse('remote')
 		end
 		kaSentLog[#kaSentLog + 1] = os.clock()
 		local srvNow = workspace:GetServerTimeNow()
@@ -9007,7 +9029,7 @@ run(function()
 						local okFire, fired = pcall(attemptFire)
 						if customHitsPeriod() and not (okFire and fired) and kaDropMark ~= kaLastSrv then
 							kaDropMark = kaLastSrv
-							kaDroppedLog[#kaDroppedLog + 1] = os.clock()
+							kaDroppedLog[#kaDroppedLog + 1] = {os.clock(), okFire and kaRefuseReason or 'error'}
 						end
 					end
 				end
