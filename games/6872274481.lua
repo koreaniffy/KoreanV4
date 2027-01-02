@@ -7411,12 +7411,21 @@ run(function()
 	local kaTokens, kaTokenAt, kaThrottled, kaNoSwing = 1, 0, 0, 0
 	-- timestamps of hits the client actually sent, for the sent-per-10s readout
 	local kaSentLog = {}
-	local function sentLast10()
+	-- due slots where the send was refused by a gate, one entry per slot
+	local kaDroppedLog = {}
+	local kaDropMark = nil
+	local function countLast10(log)
 		local now = os.clock()
-		while kaSentLog[1] and now - kaSentLog[1] > 10 do
-			table.remove(kaSentLog, 1)
+		while log[1] and now - log[1] > 10 do
+			table.remove(log, 1)
 		end
-		return #kaSentLog
+		return #log
+	end
+	local function sentLast10()
+		return countLast10(kaSentLog)
+	end
+	local function droppedLast10()
+		return countLast10(kaDroppedLog)
 	end
 
 	local kaSendLog, kaSendHead, kaSendCount = {}, 1, 0
@@ -8990,7 +8999,11 @@ run(function()
 				else
 					hs.on = false
 					if (nowSrv - kaLastSrv) >= target and (fury or kaPeriod > 0.16 or nowSrv - kaPrevSend >= kaPeriod * 2) then
-						pcall(attemptFire)
+						local okFire, fired = pcall(attemptFire)
+						if customHitsPeriod() and not (okFire and fired) and kaDropMark ~= kaLastSrv then
+							kaDropMark = kaLastSrv
+							kaDroppedLog[#kaDroppedLog + 1] = os.clock()
+						end
 					end
 				end
 			end
@@ -9146,7 +9159,7 @@ run(function()
 		local range = AttackRange and AttackRange.Value or 0
 		local target = store.KillauraTarget
 		local root = entitylib.isAlive and entitylib.character and entitylib.character.RootPart
-		local paced = customHitsPeriod() and ('  ·  sent '..sentLast10()..'/10s') or ''
+		local paced = customHitsPeriod() and ('  ·  sent '..sentLast10()..'/10s  ·  dropped '..droppedLast10()) or ''
 		if root and target and target.RootPart then
 			local distance = (target.RootPart.Position - root.Position).Magnitude
 			return string.format('%d  %d studs', math.floor(range + 0.5), math.floor(distance + 0.5))..paced
