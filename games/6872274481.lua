@@ -7316,11 +7316,10 @@ run(function()
 	end
 
 	-- paced hitreg only fires while the attack button is held: mouse button 1, or R2 on any connected gamepad
-	-- attack is R2 on most pads, L2 on the controller layout used on phones; either counts as held
 	local function attackHeld()
 		if inputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return true end
 		for _, pad in inputService:GetConnectedGamepads() do
-			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) or inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonL2) then return true end
+			if inputService:IsGamepadButtonDown(pad, Enum.KeyCode.ButtonR2) then return true end
 		end
 		return false
 	end
