@@ -7500,8 +7500,6 @@ run(function()
 		return budgetUsed(os.clock()) < 210
 	end
 
-	-- one-time reach probe: logs the first hit past the server reach, and whether the target lost health
-	local reachProbeDone = false
 	local function FireAttackRemote(weapon, entityInstance, selfPos, targetPos, reach)
 		local remote = getAttackRemote()
 		if not remote then return false end
@@ -7522,19 +7520,6 @@ run(function()
 				selfPosition = {value = pos}
 			}
 		})
-		if not reachProbeDone and delta > (reach or SERVER_REACH) then
-			reachProbeDone = true
-			local hum = entityInstance and entityInstance:FindFirstChildOfClass('Humanoid')
-			local before = hum and hum.Health
-			local sentDist = (pos - targetPos).Magnitude
-			task.delay(0.6, function()
-				local after = hum and hum.Health
-				local landed = before ~= nil and after ~= nil and after < before
-				local msg = string.format('real %.1f studs, sent %.1f, %s', delta, sentDist, landed and 'health dropped' or 'no health drop')
-				warn('[reach probe] '..msg)
-				pcall(notif, 'reach probe', msg, 12)
-			end)
-		end
 		return true
 	end
 
