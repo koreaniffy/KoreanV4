@@ -9249,6 +9249,10 @@ run(function()
 			if CustomHits then
 				CustomHits.Object.Visible = callback
 			end
+			-- paced hitreg ignores swing only, so hide it while paced hitreg is on
+			if LegitAura and LegitAura.Object then
+				LegitAura.Object.Visible = not callback
+			end
 		end
 	})
 	CustomHits = Killaura:CreateSlider({
