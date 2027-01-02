@@ -7714,6 +7714,11 @@ run(function()
 		return true
 	end
 
+	-- one gate for every target source: alive, in reach, and inside the angle cone
+	local function validTarget(v)
+		return aliveTarget(v) and inReach(v) and withinAngle(v)
+	end
+
 	local droneSorts = {}
 	local function droneLast(base)
 		local cached = droneSorts[base]
@@ -7787,20 +7792,20 @@ run(function()
 
 	local function resolveTarget()
 		local v = store.KillauraTarget
-		if aliveTarget(v) and inReach(v) then
+		if validTarget(v) then
 			_graceTarget = v
 			_graceUntil = tick() + 0.4
 			return v
 		end
 		if _graceTarget and tick() < _graceUntil then
 			local g = _graceTarget
-			if aliveTarget(g) and inReach(g) then
+			if validTarget(g) then
 				return g
 			end
 		end
 		local now = tick()
 		if (now - _fastAcqTime) < 0.03 and _fastAcqRes then
-			if not (aliveTarget(_fastAcqRes) and inReach(_fastAcqRes)) then return nil end
+			if not validTarget(_fastAcqRes) then return nil end
 			return _fastAcqRes
 		end
 		_fastAcqTime = now
